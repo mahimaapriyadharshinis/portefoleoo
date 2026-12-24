@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, FileDown, Hash, Sparkles } from "lucide-react";
 import {
   PROJECTS,
-  SECTIONS,
   SITE_PROFILE,
   type ProjectItem,
 } from "@/data/portfolio";
@@ -63,11 +62,20 @@ export function CommandMenu({
 
   const actions = useMemo<ActionItem[]>(() => {
     return [
-      ...SECTIONS.map((item) => ({
+      ...[
+        { id: "top", index: "00", label: "Home" },
+        { id: "about", index: "01", label: "About" },
+        { id: "work", index: "02", label: "Work" },
+        { id: "campus", index: "03", label: "Campus" },
+        { id: "skills", index: "04", label: "Skills" },
+        { id: "experience", index: "05", label: "Experience" },
+        { id: "beyond", index: "06", label: "Beyond" },
+        { id: "contact", index: "07", label: "Contact" },
+      ].map((item) => ({
         id: `nav-${item.id}`,
-        group: "Sections",
-        label: item.index ? `${item.index} ${item.label}` : item.label,
-        hint: "Jump",
+        group: "Chapters",
+        label: `${item.index} ${item.label}`,
+        hint: "Dissolve →",
         icon: "section" as const,
         onSelect: () => {
           onClose();

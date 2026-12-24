@@ -34,8 +34,10 @@ function gaussian(): number {
 }
 
 /**
- * Subtle ambient dust layer with gentle curl-turbulence bursts when jumping
- * between sections. Adapts ink color to match the active band polarity.
+ * Refined ennisz.com-style monochrome dust engine:
+ * Fine chalk-white (#e3e5ea) micro-grains drift across #0a0a0d with gentle
+ * curl turbulence — dissolving smoothly from the click origin and softly
+ * re-settling onto the incoming chapter band. No neon lasers or gimmicks.
  */
 export function DustStageCanvas({
   pulse,
@@ -58,7 +60,7 @@ export function DustStageCanvas({
 
     const w = window.innerWidth;
     const h = window.innerHeight;
-    // Subtle section-jump dust burst supporting the overlapping sheet glides
+    // Dialed-back subtle ennisz.com whisper (supports crisp sheet glides without overpowering)
     const count = w < 640 ? 90 : 160;
     const batch: DustGrain[] = [];
 

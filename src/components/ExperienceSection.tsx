@@ -11,34 +11,42 @@ export function ExperienceSection() {
     <section
       id="experience"
       aria-labelledby="exp-title"
-      className="section-frame"
-      style={{ paddingTop: "clamp(72px, 11vh, 130px)", paddingBottom: "clamp(72px, 11vh, 120px)" }}
+      className="mx-auto w-full max-w-[1360px] lg:pl-36"
+      style={{ padding: "clamp(88px, 13vh, 160px) var(--pad)" }}
     >
-      <div className="scroll-reveal rule-draw mb-10 pb-7">
-        <span className="section-eyebrow">05 &mdash; Experience</span>
+      <div className="scroll-reveal mb-12">
+        <span className="section-eyebrow">04 &mdash; Experience</span>
         <h2
           id="exp-title"
           className="mt-3 font-medium tracking-[-0.04em] text-fg"
-          style={{ fontSize: "clamp(34px, 5vw, 68px)", lineHeight: 0.98 }}
+          style={{ fontSize: "clamp(38px, 5.8vw, 88px)", lineHeight: 0.96 }}
         >
-          {EXPERIENCE_META.company}
+          Where I&rsquo;ve worked
         </h2>
       </div>
 
-      <div className="scroll-reveal grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
-        <div>
-          <p className="font-mono text-[12px] text-fg-muted">
+      {/* anshveersingh.in 2-column sticky-left layout with ennisz spring accordions */}
+      <div className="scroll-reveal grid grid-cols-1 gap-10 border-t border-fg/20 pt-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[6vw]">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <span className="inline-flex items-center gap-2 font-mono text-[11.5px] text-fg-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-fg" />
             {EXPERIENCE_META.period}
-          </p>
-          <h3 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-fg">
-            {EXPERIENCE_META.role}
+          </span>
+          <h3
+            className="mt-3 font-medium tracking-[-0.035em] text-fg"
+            style={{ fontSize: "clamp(30px, 3.8vw, 56px)", lineHeight: 1.02 }}
+          >
+            {EXPERIENCE_META.company}
           </h3>
-          <p className="mt-1 font-mono text-[11.5px] text-fg-faint">
+          <p className="mt-2 text-[17px] text-fg-muted">
+            {EXPERIENCE_META.role}
+          </p>
+          <p className="mt-3 font-mono text-[11px] text-fg-faint">
             {EXPERIENCE_META.location}
           </p>
         </div>
 
-        <div className="divide-y divide-line-soft border-y border-line-soft">
+        <div className="divide-y divide-line-soft border-b border-line-soft">
           {EXPERIENCE_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -54,11 +62,11 @@ export function ExperienceSection() {
                       className={`h-1.5 w-1.5 shrink-0 translate-y-[-1px] rounded-full transition-colors duration-300 ${
                         isOpen
                           ? "bg-fg"
-                          : "bg-fg-faint/45 group-hover:bg-fg-muted"
+                          : "bg-fg-faint/40 group-hover:bg-fg-muted"
                       }`}
                     />
                     <span
-                      className="lit-text spring-nudge truncate text-[18px] font-medium tracking-[-0.02em]"
+                      className="lit-text spring-nudge truncate text-[19px] font-medium tracking-[-0.02em]"
                       data-lit={isOpen ? "true" : "false"}
                     >
                       <span className="lit-base">{item.title}</span>
@@ -68,7 +76,7 @@ export function ExperienceSection() {
                     </span>
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
-                    <span className="hidden font-mono text-[11.5px] text-fg-faint sm:inline">
+                    <span className="hidden font-mono text-[11px] text-fg-faint sm:inline">
                       {item.metric}
                     </span>
                     <ChevronDown
@@ -85,15 +93,15 @@ export function ExperienceSection() {
                   data-open={isOpen ? "true" : "false"}
                 >
                   <div>
-                    <div className="pb-5 pl-[18px]">
-                      <p className="text-[14.5px] leading-relaxed text-fg-muted">
+                    <div className="pb-6 pl-[18px]">
+                      <p className="text-[15px] leading-relaxed text-fg-muted">
                         {item.description}
                       </p>
-                      <div className="mt-3.5 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                      <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10.5px]">
                         {item.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-line-soft bg-bg-raised px-2.5 py-1 text-fg-muted"
+                            className="rounded-md border border-line-soft bg-bg-raised px-2.5 py-1 text-fg-faint"
                           >
                             {tech}
                           </span>
@@ -103,10 +111,10 @@ export function ExperienceSection() {
                             href={item.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="spring-nudge inline-flex items-center gap-1 px-1.5 text-fg hover:underline"
+                            className="spring-nudge inline-flex items-center gap-1 px-1 text-fg-muted hover:text-fg"
                           >
                             <span>GitHub</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
+                            <ArrowUpRight className="h-3 w-3" />
                           </a>
                         )}
                       </div>

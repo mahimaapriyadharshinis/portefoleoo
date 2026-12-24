@@ -106,7 +106,12 @@ export function ResumeNoticeModal({ isOpen, onClose }: ResumeNoticeModalProps) {
             <h3 className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-fg-faint">
               Profile Summary
             </h3>
-            <p className="text-fg-muted">{SITE_PROFILE.summary}</p>
+            <p className="text-fg-muted">
+              Third-year Computer Science student at VIT Vellore with internship
+              experience at Titan. Skilled in Java, Python, Data Structures and
+              Algorithms, and Object-Oriented Programming, with experience in
+              full-stack web development, REST APIs, and LLM applications.
+            </p>
           </section>
 
           <section>

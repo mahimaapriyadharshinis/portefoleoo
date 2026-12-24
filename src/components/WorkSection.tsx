@@ -30,8 +30,8 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const pw = 340;
-    const ph = 240;
+    const pw = 360;
+    const ph = 260;
     targetPos.current = {
       x: Math.min(window.innerWidth - pw - 28, e.clientX + 28),
       y: Math.min(window.innerHeight - ph - 28, Math.max(40, e.clientY - ph / 2)),
@@ -45,153 +45,127 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setHoveredId(null)}
       className="relative w-full"
-      style={{ paddingTop: "clamp(72px, 11vh, 130px)", paddingBottom: "clamp(72px, 11vh, 120px)" }}
+      style={{ padding: "clamp(88px, 13vh, 160px) 0" }}
     >
-      <div className="section-frame">
-        <div className="scroll-reveal rule-draw mb-10 flex flex-col justify-between gap-4 pb-7 md:flex-row md:items-end">
-          <div>
-            <span className="section-eyebrow">02 &mdash; Work</span>
-            <h2
-              id="work-title"
-              className="mt-3 font-medium tracking-[-0.04em] text-fg"
-              style={{ fontSize: "clamp(34px, 5vw, 68px)", lineHeight: 0.98 }}
-            >
-              Selected projects
-            </h2>
-          </div>
-          <p className="max-w-xs font-mono text-[11.5px] leading-relaxed text-fg-faint md:text-right">
-            <span className="hidden md:inline">
-              Hover to preview. Click any project for problem, role, decisions, and links.
-            </span>
-            <span className="md:hidden">
-              Tap any project for problem, role, decisions, and links.
-            </span>
-          </p>
+      <div
+        className="scroll-reveal rule-draw mx-auto mb-12 flex max-w-[1360px] flex-col justify-between gap-4 pb-8 md:flex-row md:items-end lg:pl-36"
+        style={{ paddingInline: "var(--pad)" }}
+      >
+        <div>
+          <span className="section-eyebrow">01 &mdash; Selected Work</span>
+          <h2
+            id="work-title"
+            className="mt-3 font-medium tracking-[-0.04em] text-fg"
+            style={{ fontSize: "clamp(38px, 6vw, 92px)", lineHeight: 0.96 }}
+          >
+            Things I&rsquo;ve built
+          </h2>
         </div>
-
-        <div className="divide-y divide-line-soft border-b border-line-soft">
-          {PROJECTS.map((project) => {
-            const active = hoveredId === project.id;
-            return (
-              <div
-                key={project.id}
-                onMouseEnter={() => setHoveredId(project.id)}
-                onFocus={() => setHoveredId(project.id)}
-                onBlur={() => setHoveredId(null)}
-                className="group transition-colors duration-250 hover:bg-bg-raised/65"
-              >
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => onSelectProject(project)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      onSelectProject(project);
-                    }
-                  }}
-                  className="grid w-full cursor-pointer grid-cols-1 items-center gap-4 py-6 text-left md:grid-cols-[44px_minmax(0,1fr)_165px_210px_28px] md:py-7"
-                >
-                  <span
-                    className={`font-mono text-[12px] transition-colors ${
-                      active ? "text-fg" : "text-fg-faint"
-                    }`}
-                  >
-                    {project.index}
-                  </span>
-
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span
-                        className="lit-text spring-nudge font-medium tracking-[-0.03em]"
-                        data-lit={active ? "true" : "false"}
-                        style={{ fontSize: "clamp(24px, 3vw, 40px)", lineHeight: 1.05 }}
-                      >
-                        <span className="lit-base">{project.title}</span>
-                        <span aria-hidden="true" className="lit-over">
-                          {project.title}
-                        </span>
-                      </span>
-                      <span className="text-[14.5px] text-fg-faint sm:text-[15.5px]">
-                        {project.subtitle}
-                      </span>
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="rounded-md border border-fg/25 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-fg transition-colors hover:bg-fg hover:text-bg"
-                        >
-                          Live ↗
-                        </a>
-                      )}
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="font-mono text-[10.5px] text-fg-faint underline decoration-fg/25 underline-offset-2 transition-colors hover:text-fg"
-                      >
-                        GitHub
-                      </a>
-                    </div>
-                    <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-fg-muted md:hidden">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="flex items-baseline gap-2 md:flex-col md:items-start md:gap-0.5">
-                    <span className="font-mono text-[14.5px] font-medium text-fg">
-                      {project.metricValue}
-                    </span>
-                    <span className="font-mono text-[11px] text-fg-faint">
-                      {project.metricLabel}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 md:justify-end">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-line-soft bg-bg px-2.5 py-1 font-mono text-[11px] text-fg-muted"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="hidden justify-end md:flex">
-                    <ArrowUpRight
-                      className={`h-4 w-4 transition-transform duration-300 ${
-                        active
-                          ? "translate-x-0.5 -translate-y-0.5 text-fg"
-                          : "text-fg-faint"
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                {/* Mobile inline preview */}
-                <div className="pb-6 md:hidden">
-                  <div
-                    onClick={() => onSelectProject(project)}
-                    className="aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[12px]"
-                  >
-                    <ProjectVisual kind={project.viz} compact />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <p className="max-w-xs font-mono text-[11px] leading-relaxed text-fg-faint md:text-right">
+          Hover a row to preview its schematic. Click to open the case study.
+        </p>
       </div>
 
-      {/* Desktop cursor-following preview */}
+      {/* anshveersingh.in full-width ruled index rows */}
+      <div className="divide-y divide-line-soft border-b border-line-soft">
+        {PROJECTS.map((project) => {
+          const active = hoveredId === project.id;
+          return (
+            <div
+              key={project.id}
+              onMouseEnter={() => setHoveredId(project.id)}
+              onFocus={() => setHoveredId(project.id)}
+              onBlur={() => setHoveredId(null)}
+              className="group transition-colors duration-300 hover:bg-bg-raised/65"
+            >
+              <button
+                type="button"
+                onClick={() => onSelectProject(project)}
+                className="mx-auto grid w-full max-w-[1360px] cursor-pointer grid-cols-1 items-center gap-4 text-left md:grid-cols-[56px_minmax(0,1fr)_180px_220px_36px] lg:pl-36"
+                style={{ padding: "clamp(24px, 2.8vw, 38px) var(--pad)" }}
+              >
+                <span
+                  className={`font-mono text-[12px] transition-colors ${
+                    active ? "text-fg" : "text-fg-faint"
+                  }`}
+                >
+                  {project.index}
+                </span>
+
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <span
+                      className="lit-text spring-nudge font-medium tracking-[-0.035em]"
+                      data-lit={active ? "true" : "false"}
+                      style={{ fontSize: "clamp(28px, 3.6vw, 52px)", lineHeight: 1 }}
+                    >
+                      <span className="lit-base">{project.title}</span>
+                      <span aria-hidden="true" className="lit-over">
+                        {project.title}
+                      </span>
+                    </span>
+                    <span className="text-[15px] text-fg-faint sm:text-[17px]">
+                      {project.subtitle}
+                    </span>
+                  </div>
+                  <p className="mt-2 max-w-xl text-[14px] text-fg-muted md:hidden">
+                    {project.summary}
+                  </p>
+                </div>
+
+                <div className="flex items-baseline gap-2 md:flex-col md:items-start md:gap-0.5">
+                  <span className="font-mono text-[15px] font-medium text-fg">
+                    {project.metricValue}
+                  </span>
+                  <span className="font-mono text-[10px] text-fg-faint">
+                    {project.metricLabel}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 md:justify-end">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-line-soft bg-bg px-2.5 py-1 font-mono text-[10.5px] text-fg-faint"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="hidden justify-end md:flex">
+                  <ArrowUpRight
+                    className={`h-5 w-5 transition-transform duration-300 ${
+                      active
+                        ? "translate-x-0.5 -translate-y-0.5 text-fg"
+                        : "text-fg-faint"
+                    }`}
+                  />
+                </div>
+              </button>
+
+              {/* Inline preview on mobile */}
+              <div
+                className="pb-6 md:hidden"
+                style={{ paddingInline: "var(--pad)" }}
+              >
+                <div
+                  onClick={() => onSelectProject(project)}
+                  className="aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-[12px]"
+                >
+                  <ProjectVisual kind={project.viz} compact />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Floating cursor-following 4/3 preview window (desktop) */}
       <div
         ref={previewRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-40 hidden aspect-[4/3] w-[340px] transition-opacity duration-300 md:block ${
+        className={`pointer-events-none fixed left-0 top-0 z-40 hidden aspect-[4/3] w-[360px] transition-opacity duration-300 md:block ${
           hoveredId ? "opacity-100" : "opacity-0"
         }`}
       >

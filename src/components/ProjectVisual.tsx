@@ -8,7 +8,7 @@ interface ProjectVisualProps {
   className?: string;
 }
 
-/** Minimal two-color architecture overview graphic for each project. */
+/** Strict 2-color theme-aware minimal schematics matching ennisz.com */
 export function ProjectVisual({
   kind,
   compact = false,
