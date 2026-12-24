@@ -18,7 +18,7 @@ import { CommandMenu } from "./CommandMenu";
 import { ResumeNoticeModal } from "./ResumeNoticeModal";
 
 const SECTIONS: (ChapterItem & { polarity: "paper" | "ink" })[] = [
-  { id: "top", index: "00", label: "Home", polarity: "paper" },
+  { id: "top", index: "00", label: "Home", polarity: "ink" },
   { id: "about", index: "01", label: "About", polarity: "ink" },
   { id: "work", index: "02", label: "Work", polarity: "paper" },
   { id: "campus", index: "03", label: "Campus", polarity: "ink" },
@@ -233,13 +233,13 @@ export function PortfolioClient() {
       />
 
       <main className="relative z-10 pb-16 lg:pb-0">
-        {/* 00 — LIGHT PAPER: 4-scene scroll-morphing particle story */}
-        <div className="surface-paper sheet-band-first">
+        {/* 00 — DARK INK: Rotating hollow 3D sphere -> atoms -> matrix -> loss wave */}
+        <div className="surface-ink sheet-band-first">
           <ParticleMorphHero />
         </div>
 
         {/* Overlapping DARK INK sheet: Marquee + 01 About + By the Numbers */}
-        <div className="surface-ink sheet-band z-[2] overflow-hidden pb-10">
+        <div className="surface-ink sheet-band z-[2] overflow-hidden border-t border-line-soft pb-10">
           <div
             aria-hidden="true"
             className="marquee-wrap overflow-hidden border-b border-line-soft py-5 select-none sm:py-6"

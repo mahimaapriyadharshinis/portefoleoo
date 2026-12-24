@@ -63,6 +63,7 @@ html[data-theme="dark"] {
   --fg-faint: #686764;
   --line: #dbd7ce;
   --line-soft: rgba(28, 26, 23, 0.12);
+  --dot-rgb: 28, 26, 23;
   --card-hover: #e9e7e2;
   background-color: var(--bg);
   color: var(--fg);
@@ -77,6 +78,7 @@ html[data-theme="dark"] {
   --fg-faint: #8e8b84;
   --line: rgba(228, 226, 223, 0.14);
   --line-soft: rgba(228, 226, 223, 0.13);
+  --dot-rgb: 228, 226, 223;
   --card-hover: #2d2a25;
   background-color: var(--bg);
   color: var(--fg);
@@ -91,6 +93,7 @@ html[data-theme="dark"] .surface-paper {
   --fg-faint: #7c7c80;
   --line: #161921;
   --line-soft: rgba(227, 229, 234, 0.1);
+  --dot-rgb: 227, 229, 234;
   --card-hover: #191b23;
 }
 
@@ -102,6 +105,7 @@ html[data-theme="dark"] .surface-ink {
   --fg-faint: #858891;
   --line: rgba(227, 229, 234, 0.12);
   --line-soft: rgba(227, 229, 234, 0.12);
+  --dot-rgb: 227, 229, 234;
   --card-hover: #262935;
 }
 
