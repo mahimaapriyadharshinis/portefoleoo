@@ -39,38 +39,38 @@ export function ContactSection({
       id="contact"
       aria-labelledby="contact-title"
       className="relative w-full overflow-hidden text-fg"
-      style={{ padding: "clamp(96px, 13vh, 150px) var(--pad) 0" }}
+      style={{ paddingTop: "clamp(76px, 11vh, 130px)" }}
     >
-      <div className="mx-auto max-w-[1360px] lg:pl-24">
-        <div className="scroll-reveal rule-draw mb-8 flex flex-wrap items-center justify-between gap-4 pb-4 font-mono text-[11px] text-fg-faint">
-          <span>05 &mdash; Contact</span>
-          <span className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-fg" />
-            <span>Seeking a SWE internship</span>
+      <div className="section-frame">
+        <div className="scroll-reveal rule-draw mb-8 flex flex-wrap items-center justify-between gap-4 pb-5 font-mono text-[11.5px] text-fg-faint">
+          <span>07 &mdash; Contact</span>
+          <span className="inline-flex items-center gap-2 text-fg-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3db634]" />
+            <span>{SITE_PROFILE.status}</span>
           </span>
         </div>
 
         <h2
           id="contact-title"
-          className="scroll-reveal max-w-[14ch] font-medium tracking-[-0.05em] text-fg"
-          style={{ fontSize: "clamp(48px, 10.5vw, 172px)", lineHeight: 0.92 }}
+          className="scroll-reveal max-w-[14ch] font-medium tracking-[-0.045em] text-fg"
+          style={{ fontSize: "clamp(42px, 8vw, 124px)", lineHeight: 0.94 }}
         >
           Let&rsquo;s build together.
         </h2>
 
-        <div className="scroll-reveal mt-14 flex flex-col items-start justify-between gap-6 border-t border-line-soft pt-8 sm:flex-row sm:items-end">
+        <div className="scroll-reveal mt-12 flex flex-col items-start justify-between gap-6 border-t border-line-soft pt-8 sm:flex-row sm:items-end">
           <button
             type="button"
             onClick={onCopyEmail}
             aria-label="Copy email address"
-            className="group flex cursor-pointer flex-col items-start gap-2 text-left"
+            className="group flex cursor-pointer flex-col items-start gap-1.5 text-left"
           >
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
+            <span className="font-mono text-[11px] text-fg-faint">
               {emailCopied ? "Copied to clipboard" : "Click email to copy"}
             </span>
             <span
-              className="break-all font-medium tracking-[-0.03em] text-fg underline decoration-fg/30 decoration-1 underline-offset-[8px] transition-opacity group-hover:opacity-75"
-              style={{ fontSize: "clamp(20px, 3.2vw, 44px)", lineHeight: 1.15 }}
+              className="break-all font-medium tracking-[-0.03em] text-fg underline decoration-fg/35 decoration-1 underline-offset-[6px] transition-opacity group-hover:opacity-75"
+              style={{ fontSize: "clamp(19px, 3vw, 38px)", lineHeight: 1.2 }}
             >
               {SITE_PROFILE.email}
             </span>
@@ -83,7 +83,7 @@ export function ContactSection({
               className="kbd-cap h-10 cursor-pointer px-4 text-fg"
             >
               {emailCopied ? (
-                <Check className="h-3.5 w-3.5 text-fg" />
+                <Check className="h-3.5 w-3.5" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -92,55 +92,52 @@ export function ContactSection({
             <button
               type="button"
               onClick={onResumeClick}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-fg px-4 text-[13px] font-medium text-bg transition-opacity hover:opacity-85"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-fg px-4 text-[13.5px] font-medium text-bg transition-opacity hover:opacity-85"
             >
               <FileDown className="h-3.5 w-3.5" />
-              <span>Résumé PDF</span>
+              <span>Résumé</span>
             </button>
           </div>
         </div>
 
-        {/* anshveersingh.in 4-column ruled links grid */}
-        <div className="mt-14 grid grid-cols-1 border-y border-line-soft sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 border-y border-line-soft sm:grid-cols-2 lg:grid-cols-4">
           {LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between border-b border-line-soft py-6 pr-5 transition-colors hover:bg-bg/60 sm:border-b-0 sm:border-r lg:pl-5 lg:first:pl-0"
+              className="group flex items-center justify-between border-b border-line-soft py-5 pr-4 transition-colors hover:bg-bg-raised/50 sm:border-b-0 sm:border-r lg:pl-4 lg:first:pl-0"
             >
               <div className="min-w-0">
-                <p className="spring-nudge text-[19px] font-medium text-fg">
+                <p className="spring-nudge text-[17px] font-medium text-fg">
                   {link.label}
                 </p>
                 <p className="truncate font-mono text-[11px] text-fg-faint">
                   {link.sub}
                 </p>
               </div>
-              <ArrowUpRight className="h-5 w-5 shrink-0 text-fg-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-fg-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
             </a>
           ))}
 
           <button
             type="button"
             onClick={onResumeClick}
-            className="group flex cursor-pointer items-center justify-between py-6 text-left transition-colors hover:bg-bg/60 sm:pl-5"
+            className="group flex cursor-pointer items-center justify-between py-5 text-left transition-colors hover:bg-bg-raised/50 sm:pl-4"
           >
             <div>
-              <p className="spring-nudge text-[19px] font-medium text-fg">
+              <p className="spring-nudge text-[17px] font-medium text-fg">
                 Résumé
               </p>
-              <p className="font-mono text-[11px] text-fg-faint">Download PDF</p>
+              <p className="font-mono text-[11px] text-fg-faint">View / Print PDF</p>
             </div>
-            <FileDown className="h-5 w-5 shrink-0 text-fg-faint transition-transform group-hover:translate-y-0.5 group-hover:text-fg" />
+            <FileDown className="h-4 w-4 shrink-0 text-fg-faint transition-transform group-hover:translate-y-0.5 group-hover:text-fg" />
           </button>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 py-6 font-mono text-[11px] text-fg-faint">
-          <span>
-            {SITE_PROFILE.name} &middot; {SITE_PROFILE.marqueePrimary}
-          </span>
+        <footer className="flex flex-wrap items-center justify-between gap-4 py-7 font-mono text-[11.5px] text-fg-faint">
+          <span>{SITE_PROFILE.name}</span>
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -160,12 +157,11 @@ export function ContactSection({
         </footer>
       </div>
 
-      {/* anshveersingh.in giant edge-to-edge footer wordmark in calm dark Onest */}
       <div
         aria-hidden="true"
-        className="select-none overflow-hidden whitespace-nowrap font-semibold tracking-[-0.06em] text-fg/[0.92]"
+        className="select-none overflow-hidden whitespace-nowrap font-semibold tracking-[-0.06em] text-fg/[0.9]"
         style={{
-          fontSize: "20.5vw",
+          fontSize: "19vw",
           lineHeight: 0.78,
           marginInline: "-0.02em",
           marginBottom: "-0.05em",

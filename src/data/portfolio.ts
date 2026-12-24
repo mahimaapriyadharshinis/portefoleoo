@@ -8,23 +8,21 @@ export interface ProjectItem {
   date: string;
   role: string;
   viz: VizKind;
-  accentColor: string;
   summary: string;
+  problem: string;
+  myContribution: string;
+  keyDecision: string;
   metricValue: string;
   metricLabel: string;
   stack: string[];
   highlights: string[];
-  architectureNote: string;
-  repoUrl: string | null;
-  repoNote?: string;
+  repoUrl: string;
   liveUrl: string | null;
   isTeam?: boolean;
 }
 
 export interface StatItem {
   value: string;
-  numericTarget: number;
-  decimals: number;
   suffix: string;
   label: string;
   detail: string;
@@ -32,9 +30,7 @@ export interface StatItem {
 
 export interface SkillCategory {
   id: "Languages" | "Frameworks" | "Databases" | "Tools";
-  index: string;
   label: string;
-  color: string;
   items: string[];
 }
 
@@ -56,26 +52,12 @@ export interface BeyondCodeItem {
   status: string;
   summary: string;
   detail: string;
-  accent: string;
-}
-
-export interface InterludeChapter {
-  index: string;
-  eyebrow: string;
-  title: string;
-  accentWord: string;
-  body: string;
-  meta: string;
-  color: string;
+  repoUrl: string | null;
 }
 
 export const SITE_PROFILE = {
   name: "S. Mahimaa Priyadharshini",
-  firstName: "S. Mahimaa",
-  lastName: "Priyadharshini",
-  shortWordmark: "Mahimaa",
-  role: "Software Engineer: AI/ML & Full-Stack",
-  marqueePrimary: "VIT Vellore '28",
+  role: "Software Engineer — AI/ML & Full-Stack",
   location: "Vellore, Tamil Nadu",
   email: "mahimaapriyadharshinis@gmail.com",
   status: "Seeking a software engineering internship",
@@ -83,86 +65,45 @@ export const SITE_PROFILE = {
   linkedin: "https://linkedin.com/in/mahimaa-priyadharshini-b58b15363",
   leetcode: "https://leetcode.com/u/monamonagasolina",
   resumePath: "/resume.pdf",
+  summary:
+    "Third-year Computer Science student at VIT Vellore with internship experience at Titan. Skilled in Java, Python, Data Structures and Algorithms, and Object-Oriented Programming, with hands-on work in full-stack web development, REST APIs, and LLM applications.",
 };
 
-export const NAV_ITEMS = [
-  { id: "work", index: "01", label: "Work" },
-  { id: "campus", index: "02", label: "Campus" },
-  { id: "skills", index: "03", label: "Skills" },
-  { id: "experience", index: "04", label: "Experience" },
-  { id: "contact", index: "05", label: "Contact" },
-] as const;
-
-export const HERO_MARQUEE_ITEMS = [
-  "VIT Vellore '28",
-  "AI/ML & Full-Stack",
-  "Ex-Titan Intern",
-  "LLM Applications",
-  "9.22/10 CGPA",
+export const SECTIONS = [
+  { id: "top", index: "", label: "Home", polarity: "ink" as const },
+  { id: "about", index: "01", label: "About", polarity: "ink" as const },
+  { id: "work", index: "02", label: "Work", polarity: "paper" as const },
+  { id: "campus", index: "03", label: "Campus", polarity: "ink" as const },
+  { id: "skills", index: "04", label: "Skills", polarity: "paper" as const },
+  { id: "experience", index: "05", label: "Experience", polarity: "ink" as const },
+  { id: "beyond", index: "06", label: "Beyond", polarity: "paper" as const },
+  { id: "contact", index: "07", label: "Contact", polarity: "ink" as const },
 ];
 
 export const STATS: StatItem[] = [
   {
-    value: "9.22",
-    numericTarget: 9.22,
-    decimals: 2,
-    suffix: "/10",
-    label: "CGPA",
-    detail: "B.Tech CSE, VIT Vellore",
-  },
-  {
     value: "0.729",
-    numericTarget: 0.729,
-    decimals: 3,
     suffix: "",
     label: "Recall@8",
-    detail: "RepoMind (up from 0.589 BM25)",
+    detail: "RepoMind hybrid search (vs 0.589 BM25)",
   },
   {
     value: "13,000",
-    numericTarget: 13000,
-    decimals: 0,
     suffix: "+",
     label: "Records Searchable",
-    detail: "Saree Chatbot at Titan",
+    detail: "Saree Chatbot inventory search",
   },
   {
     value: "50",
-    numericTarget: 50,
-    decimals: 0,
     suffix: "+",
     label: "Automated Tests",
     detail: "HaLeeCo platform",
   },
-];
-
-export const INTERLUDE_CHAPTERS: InterludeChapter[] = [
   {
-    index: "01",
-    eyebrow: "Intelligence",
-    title: "Grounded retrieval &",
-    accentWord: "language models.",
-    body: "From RepoMind's citation-enforced hybrid search (0.729 Recall@8) to a GPT-style transformer trained from scratch where RoPE cut validation loss from 2.84 to 2.04.",
-    meta: "PyTorch · LangGraph · Qdrant · Gemini",
-    color: "#ff5a1f",
-  },
-  {
-    index: "02",
-    eyebrow: "Systems",
-    title: "Compilers, protocols &",
-    accentWord: "reliability.",
-    body: "Built Parse Bench in C99 with a DFA lexer, LL(1) parser, x86-64 back end, and COFF writer (65 tests), plus CARESync cutting hospital sync traffic by 31.6%.",
-    meta: "C99 · x86-64 · SDN · FastAPI",
-    color: "#2f6bff",
-  },
-  {
-    index: "03",
-    eyebrow: "Product",
-    title: "Full-stack interfaces",
-    accentWord: "built to ship.",
-    body: "Web apps, browser extensions, multilingual fragrance advisors, and natural-language search across 13,000+ records—secured with JWT, AES-256-GCM, and automated tests.",
-    meta: "React · TypeScript · Express · Django REST",
-    color: "#7c5cff",
+    value: "65",
+    suffix: "",
+    label: "Compiler Tests",
+    detail: "Parse Bench C99 pipeline",
   },
 ];
 
@@ -175,21 +116,23 @@ export const PROJECTS: ProjectItem[] = [
     date: "Dec 2026",
     role: "Solo Project",
     viz: "ml",
-    accentColor: "#ff5a1f",
     summary:
       "Answers repository questions with line-level citations and explicitly refuses to answer when supporting evidence is missing.",
+    problem:
+      "Standard code Q&A tools often hallucinate plausible-sounding explanations or reference lines that do not exist in the repository.",
+    myContribution:
+      "Designed and implemented the ingestion pipeline, hybrid retrieval experiments across 7 setups on psf/requests, Qdrant vector indexing, FastAPI service, and refusal gating end to end.",
+    keyDecision:
+      "Enforced strict evidence gating over hybrid BM25 + dense retrieval so questions without sufficient supporting context return a refusal instead of a guessed answer—raising Recall@8 from 0.589 to 0.729 on 28 held-out questions.",
     metricValue: "0.729",
     metricLabel: "Recall@8 (vs 0.589 BM25)",
     stack: ["Python", "FastAPI", "Qdrant"],
     highlights: [
-      "Engineered a code question-answering system returning exact line-level citations or refusing without evidence.",
-      "Raised Recall@8 from 0.589 (BM25 baseline) to 0.729 using hybrid search.",
-      "Evaluated retrieval performance across 28 held-out questions.",
+      "Returns exact file and line-level citations or refuses when evidence is insufficient.",
+      "Raised Recall@8 from 0.589 (BM25 baseline) to 0.729 with hybrid search.",
+      "Evaluated across 28 held-out questions on the psf/requests codebase.",
     ],
-    architectureNote:
-      "Hybrid retrieval combining lexical BM25 signals with vector search in Qdrant behind a FastAPI service, designed around strict evidence gating so answers never invent unsupported code lines.",
-    repoUrl: null,
-    repoNote: "Add RepoMind repository URL",
+    repoUrl: "https://github.com/mahimaapriyadharshinis/RepoMind",
     liveUrl: null,
   },
   {
@@ -198,25 +141,26 @@ export const PROJECTS: ProjectItem[] = [
     title: "HaLeeCo",
     subtitle: "Coding Flashcard Platform",
     date: "Aug – Dec 2026",
-    role: "Web App & Extension",
+    role: "Solo Full-Stack & Extension",
     viz: "security",
-    accentColor: "#7c5cff",
     summary:
       "Web app and browser extension turning coding problems into SM-2 spaced-repetition review cards with verified Gemini quizzes.",
+    problem:
+      "Solving coding problems once rarely builds long-term recall of patterns, edge cases, and time/space trade-offs during interviews.",
+    myContribution:
+      "Built the React + TypeScript web app, browser extension, Express API, SM-2 review scheduler, two-step Gemini quiz verifier, JWT/AES-256-GCM security layer, and 50+ automated tests.",
+    keyDecision:
+      "Used a two-step verification pass for Gemini-generated quizzes and encrypted sensitive user data with AES-256-GCM behind JWT auth and rate limiting instead of trusting raw single-shot LLM output.",
     metricValue: "50+",
     metricLabel: "Automated tests",
     stack: ["React", "TypeScript", "Express"],
     highlights: [
-      "Built a web app and browser extension that convert coding problems into SM-2 review cards.",
+      "Web app and browser extension convert coding problems into SM-2 review cards.",
       "Integrated two-step verified AI quizzes powered by Google Gemini.",
-      "Secured user data with JWT authentication, AES-256-GCM encryption, and rate limiting.",
-      "Backed the platform with 50+ automated tests.",
+      "Secured user data with JWT, AES-256-GCM encryption, and rate limiting; wrote 50+ automated tests.",
     ],
-    architectureNote:
-      "Paired a React + TypeScript web client and browser extension with an Express API handling spaced-repetition scheduling, encrypted storage, rate-limited endpoints, and two-step quiz verification.",
     repoUrl: "https://github.com/mahimaapriyadharshinis/Super-HaLeeCo",
-    repoNote: "Confirm repo link (Super-HaLeeCo)",
-    liveUrl: null,
+    liveUrl: "https://haleeco.onrender.com",
   },
   {
     id: "parse-bench",
@@ -224,23 +168,25 @@ export const PROJECTS: ProjectItem[] = [
     title: "Parse Bench",
     subtitle: "Compiler for a C-like Language",
     date: "Aug – Sep 2026",
-    role: "Systems & Compilers",
+    role: "Solo Systems Project",
     viz: "asm",
-    accentColor: "#0f9d6b",
     summary:
-      "Compiler for a C-like language featuring a DFA lexer, LL(1) parser, semantic analysis, x86-64 back end, and COFF object writer.",
+      "Complete compiler pipeline in C99 featuring a DFA lexer, LL(1) parser, semantic analysis, x86-64 back end, and COFF object writer.",
+    problem:
+      "Most toy parsers stop at an AST and skip the harder compiler phases—symbol semantics, code generation, and binary object emission.",
+    myContribution:
+      "Implemented every stage in C99: DFA scanner, LL(1) parser with computed FIRST/FOLLOW sets and parse table, semantic analyzer, three-address IR generator, x86-64 back end, COFF writer, and 65 automated tests.",
+    keyDecision:
+      "Built an explicit FIRST/FOLLOW and LL(1) table construction pass with dual error recovery so grammar conflicts are proven upfront and invalid programs produce useful diagnostics.",
     metricValue: "65",
     metricLabel: "Automated tests",
     stack: ["C99", "x86-64"],
     highlights: [
-      "Implemented a DFA lexer and an LL(1) parser with computed FIRST and FOLLOW sets.",
+      "Implemented a DFA lexer and LL(1) parser with computed FIRST and FOLLOW sets.",
       "Constructed semantic analysis, intermediate code generation, and an x86-64 back end.",
-      "Wrote a COFF object-file writer alongside 65 automated tests.",
+      "Wrote a COFF object-file writer and 65 automated tests.",
     ],
-    architectureNote:
-      "Structured as a multi-stage compiler pipeline in portable C99—from lexical DFA scanning and table-driven LL(1) parsing through IR generation to native x86-64 COFF output.",
-    repoUrl: null,
-    repoNote: "Add Parse Bench repository URL",
+    repoUrl: "https://github.com/mahimaapriyadharshinis/Parse_Bench",
     liveUrl: null,
   },
   {
@@ -251,20 +197,22 @@ export const PROJECTS: ProjectItem[] = [
     date: "Aug – Oct 2026",
     role: "Team Project",
     viz: "cloud",
-    accentColor: "#2f6bff",
     summary:
-      "Urgency-based synchronization of hospital resource data engineered to cut redundant network traffic in simulation.",
+      "Adaptive SDN framework synchronizing emergency hospital resource data under communication constraints with 31.6% fewer messages.",
+    problem:
+      "Continuous polling across multiple hospitals wastes bandwidth during constrained network conditions when most resource updates are not urgent.",
+    myContribution:
+      "Co-developed the urgency-based synchronization logic and FastAPI simulation services comparing event-driven updates against continuous synchronization baselines.",
+    keyDecision:
+      "Prioritized state pushes by clinical urgency thresholds instead of fixed-interval broadcasting, cutting total simulated message volume by 31.6%.",
     metricValue: "31.6%",
     metricLabel: "Fewer messages vs continuous",
     stack: ["Python", "FastAPI", "SDN"],
     highlights: [
-      "Co-developed urgency-based synchronization of hospital resource data.",
-      "Cut message volume by 31.6% compared with continuous synchronization in simulation.",
+      "Co-developed urgency-based synchronization of ICU, ER, and ventilator resource data.",
+      "Cut message volume by 31.6% versus continuous synchronization in simulation.",
     ],
-    architectureNote:
-      "Combined FastAPI services with Software-Defined Networking (SDN) simulation to prioritize urgent state updates over unnecessary continuous polling.",
     repoUrl: "https://github.com/mahimaapriyadharshinis/caresync",
-    repoNote: "Confirm repo link (caresync)",
     liveUrl: null,
     isTeam: true,
   },
@@ -292,9 +240,7 @@ export const CAMPUS_INFO = {
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: "Languages",
-    index: "01",
     label: "Languages",
-    color: "#2f6bff",
     items: [
       "Java",
       "Python",
@@ -309,9 +255,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: "Frameworks",
-    index: "02",
     label: "Frameworks",
-    color: "#7c5cff",
     items: [
       "React",
       "Node.js",
@@ -324,16 +268,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: "Databases",
-    index: "03",
     label: "Databases",
-    color: "#0f9d6b",
     items: ["PostgreSQL", "SQLite", "MongoDB", "Qdrant"],
   },
   {
     id: "Tools",
-    index: "04",
     label: "Tools",
-    color: "#ff5a1f",
     items: [
       "Git",
       "GitHub",
@@ -361,7 +301,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     title: "AI Scent Advisor",
     stack: ["Django REST", "LangGraph", "MongoDB", "Sarvam AI"],
     description:
-      "9-node LangGraph recommender with Tamil and Hindi input support.",
+      "Designed a 9-node LangGraph fragrance recommender with Tamil and Hindi input support.",
     metric: "9-node workflow",
     repoUrl: "https://github.com/mahimaapriyadharshinis/AI-fragrance-advisor",
   },
@@ -371,17 +311,17 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     title: "GPT-Style Language Model",
     stack: ["Python", "PyTorch"],
     description:
-      "GPT-style transformer built from scratch; RoPE cut validation loss from 2.84 to 2.04 in ablations.",
+      "Trained a decoder-only transformer built from scratch; RoPE cut validation loss from 2.84 to 2.04 in ablations.",
     metric: "Loss 2.84 → 2.04",
-    repoUrl: null,
+    repoUrl: "https://github.com/mahimaapriyadharshinis/Llm_M",
   },
   {
     id: "virtual-try-on",
     index: "03",
     title: "Virtual Try-On",
-    stack: ["FastAPI", "Gemini"],
+    stack: ["FastAPI", "Google Gemini"],
     description:
-      "Web app and API automating photorealistic outfit draping.",
+      "Developed an API and web app to automate photorealistic outfit draping.",
     metric: "Web app & API",
     repoUrl: null,
   },
@@ -389,9 +329,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     id: "saree-chatbot",
     index: "04",
     title: "Saree Chatbot",
-    stack: ["n8n", "Gemini", "JavaScript"],
+    stack: ["n8n", "Gemini API", "JavaScript"],
     description:
-      "Natural-language search over 13,000+ spreadsheet records with keyword and price filtering.",
+      "Enabled natural-language search over 13,000+ spreadsheet records with keyword and price filtering.",
     metric: "13,000+ records",
     repoUrl: "https://github.com/mahimaapriyadharshinis/saree-chatbot",
   },
@@ -405,30 +345,30 @@ export const BEYOND_CODE: BeyondCodeItem[] = [
     title: "Robotic Apple Picking",
     status: "Under review",
     summary:
-      "Research paper on grip control using contact and vision sensing.",
+      "Submitted a paper on grip control using contact and vision sensing with a UR5e arm and DexHand v2 in ROS 2 and Gazebo.",
     detail: "19/20 simulated picks",
-    accent: "#ff5a1f",
+    repoUrl: "https://github.com/mahimaapriyadharshinis/ur_gz_apple_gripper",
   },
   {
     id: "gssoc-2026",
     index: "02",
     category: "Open Source",
-    title: "GSSoC 2026 Contributor",
-    status: "2026",
+    title: "GirlScript Summer of Code",
+    status: "2026 Contributor",
     summary:
       "Delivered real-time chat and analytics features for open-source web apps using JavaScript.",
     detail: "JavaScript · Real-time & Analytics",
-    accent: "#0f9d6b",
+    repoUrl: null,
   },
   {
     id: "tams-club",
     index: "03",
     category: "Leadership",
-    title: "TAMS AI & ML Club",
+    title: "TAMS (AI & ML Club)",
     status: "Senior Core Member",
     summary:
       "Supported club events at the graVITas expo and mentored junior students at VIT Vellore.",
     detail: "VIT Vellore · graVITas Expo",
-    accent: "#7c5cff",
+    repoUrl: null,
   },
 ];
