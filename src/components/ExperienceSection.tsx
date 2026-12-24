@@ -11,8 +11,8 @@ export function ExperienceSection() {
     <section
       id="experience"
       aria-labelledby="exp-title"
-      className="mx-auto w-full max-w-[1360px] lg:pl-36"
-      style={{ padding: "clamp(88px, 13vh, 160px) var(--pad)" }}
+      className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:pl-44 lg:pr-12"
+      style={{ paddingTop: "clamp(88px, 13vh, 160px)", paddingBottom: "clamp(88px, 13vh, 160px)" }}
     >
       <div className="scroll-reveal mb-12">
         <span className="section-eyebrow">04 &mdash; Experience</span>
@@ -25,7 +25,7 @@ export function ExperienceSection() {
         </h2>
       </div>
 
-      {/* anshveersingh.in 2-column sticky-left layout with ennisz spring accordions */}
+      {/* Two-column sticky-left layout with spring accordions */}
       <div className="scroll-reveal grid grid-cols-1 gap-10 border-t border-fg/20 pt-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[6vw]">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <span className="inline-flex items-center gap-2 font-mono text-[11.5px] text-fg-muted">

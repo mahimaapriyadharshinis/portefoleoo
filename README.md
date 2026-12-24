@@ -2,18 +2,19 @@
 
 Personal portfolio for **S. Mahimaa Priyadharshini**, Software Engineer (AI/ML & Full-Stack) and B.Tech Computer Science student at VIT Vellore ('28).
 
-- **Live site:** _Add Vercel deployment URL once deployed_
 - **GitHub:** https://github.com/mahimaapriyadharshinis
 - **LinkedIn:** https://linkedin.com/in/mahimaa-priyadharshini-b58b15363
 - **LeetCode:** https://leetcode.com/u/monamonagasolina
+- **Email:** mahimaapriyadharshinis@gmail.com
 
-## Highlights
+## What's inside
 
-- **Single-screen hero** with an interactive 3D hollow particle sphere and direct **Résumé**, **GitHub**, and **Projects** actions.
-- **Alternating 2-color polarity** (`#e4e2df` warm paper and `#1c1a17` charcoal ink) with a Light/Dark **Mode** toggle and overlapping rounded section bands.
-- **Interactive project case studies** (`RepoMind`, `HaLeeCo`, `Parse Bench`, `CARESync`) covering the problem, contribution, key technical decision, verified GitHub links, and HaLeeCo's live deployment.
-- **Compact filterable skills index**, Titan internship workstreams with smooth accordions, robotic apple-picking research diagram, **`Ctrl/Cmd+K`** command palette, and built-in printable **Résumé view** (automatically serves `public/resume.pdf` when added).
-- Respects `prefers-reduced-motion` and works across desktop and mobile viewports.
+- **Scroll-morphing particle hero:** A dark opening section (`#1c1a17`) with a rotating 3D hollow particle sphere that morphs across four scroll scenes (hollow sphere → atom cloud → isometric blocks → perspective wave).
+- **Alternating 2-color polarity:** Sections alternate between matte charcoal ink (`#1c1a17`) and warm paper (`#e4e2df`) with overlapping rounded section bands, a top scroll-progress hairline, and a bottom-left **Mode** toggle for full Dark Mode.
+- **Floating left-rail navigation:** Tracks the active section with a sliding dot indicator and adapts ink contrast automatically over light and dark bands, paired with a **`Ctrl/Cmd+K`** command menu.
+- **Selected Work:** Ruled project index rows for **RepoMind**, **HaLeeCo** (with live demo link), **Parse Bench**, and **CARESync**, featuring cursor-following schematic previews on desktop, inline previews on mobile, and a slide-over case-study drawer with highlights, system notes, stack, and verified GitHub/live links.
+- **Campus, Skills, Experience & Beyond:** VIT Vellore education and coursework, filterable large-tile skills cloud, Titan internship accordions (with verified repo links for AI Scent Advisor, GPT-Style Language Model, and Saree Chatbot), robotic apple-picking research card, interactive Signal Matrix tile grid, GSSoC 2026, and TAMS leadership.
+- **In-app printable Résumé:** Opens a clean single-page printable résumé view (no phone number included). Dropping a PDF at `public/resume.pdf` automatically switches the button to a direct PDF download.
 
 ## Tech Stack
 
@@ -35,9 +36,8 @@ Open http://localhost:3000.
 ## Deployment & Optional Assets
 
 - Deploy directly on **Vercel** from the `main` branch (`npm run build`).
-- To serve a downloadable PDF résumé directly, place your PDF at **`public/resume.pdf`**.
-- To replace the minimal project schematics with screenshots or demo GIFs, place images in **`public/projects/`** and update `src/components/ProjectVisual.tsx`.
+- To serve a downloadable PDF résumé directly, place a copy (without your phone number) at **`public/resume.pdf`**.
 
-## Design Notes
+## Design Credits
 
-Built with original code and content from my résumé and GitHub repositories.
+Layout pacing and editorial band transitions are inspired by [anshveersingh.in](https://anshveersingh.in/), and the 2-color paper/ink polarity, floating left rail, and particle aesthetics are inspired by [ennisz.com](https://ennisz.com/). All code, copy, and project details in this repository are authored for S. Mahimaa Priyadharshini.

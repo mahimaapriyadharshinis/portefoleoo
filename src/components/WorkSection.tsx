@@ -48,8 +48,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
       style={{ padding: "clamp(88px, 13vh, 160px) 0" }}
     >
       <div
-        className="scroll-reveal rule-draw mx-auto mb-12 flex max-w-[1360px] flex-col justify-between gap-4 pb-8 md:flex-row md:items-end lg:pl-36"
-        style={{ paddingInline: "var(--pad)" }}
+        className="scroll-reveal rule-draw mx-auto mb-12 flex max-w-[1360px] flex-col justify-between gap-4 px-5 pb-8 sm:px-8 md:flex-row md:items-end lg:pl-44 lg:pr-12"
       >
         <div>
           <span className="section-eyebrow">01 &mdash; Selected Work</span>
@@ -66,7 +65,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
         </p>
       </div>
 
-      {/* anshveersingh.in full-width ruled index rows */}
+      {/* Full-width ruled index rows */}
       <div className="divide-y divide-line-soft border-b border-line-soft">
         {PROJECTS.map((project) => {
           const active = hoveredId === project.id;
@@ -81,8 +80,8 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
               <button
                 type="button"
                 onClick={() => onSelectProject(project)}
-                className="mx-auto grid w-full max-w-[1360px] cursor-pointer grid-cols-1 items-center gap-4 text-left md:grid-cols-[56px_minmax(0,1fr)_180px_220px_36px] lg:pl-36"
-                style={{ padding: "clamp(24px, 2.8vw, 38px) var(--pad)" }}
+                className="mx-auto grid w-full max-w-[1360px] cursor-pointer grid-cols-1 items-center gap-4 px-5 text-left sm:px-8 md:grid-cols-[56px_minmax(0,1fr)_180px_220px_36px] lg:pl-44 lg:pr-12"
+                style={{ paddingTop: "clamp(24px, 2.8vw, 38px)", paddingBottom: "clamp(24px, 2.8vw, 38px)" }}
               >
                 <span
                   className={`font-mono text-[12px] transition-colors ${

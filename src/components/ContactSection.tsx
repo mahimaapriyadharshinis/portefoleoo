@@ -39,9 +39,9 @@ export function ContactSection({
       id="contact"
       aria-labelledby="contact-title"
       className="relative w-full overflow-hidden text-fg"
-      style={{ padding: "clamp(96px, 13vh, 150px) var(--pad) 0" }}
+      style={{ paddingTop: "clamp(96px, 13vh, 150px)" }}
     >
-      <div className="mx-auto max-w-[1360px] lg:pl-24">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:pl-44 lg:pr-12">
         <div className="scroll-reveal rule-draw mb-8 flex flex-wrap items-center justify-between gap-4 pb-4 font-mono text-[11px] text-fg-faint">
           <span>05 &mdash; Contact</span>
           <span className="inline-flex items-center gap-2">
@@ -100,7 +100,7 @@ export function ContactSection({
           </div>
         </div>
 
-        {/* anshveersingh.in 4-column ruled links grid */}
+        {/* Four-column ruled links grid */}
         <div className="mt-14 grid grid-cols-1 border-y border-line-soft sm:grid-cols-2 lg:grid-cols-4">
           {LINKS.map((link) => (
             <a
@@ -160,7 +160,7 @@ export function ContactSection({
         </footer>
       </div>
 
-      {/* anshveersingh.in giant edge-to-edge footer wordmark in calm dark Onest */}
+      {/* Giant edge-to-edge footer wordmark */}
       <div
         aria-hidden="true"
         className="select-none overflow-hidden whitespace-nowrap font-semibold tracking-[-0.06em] text-fg/[0.92]"

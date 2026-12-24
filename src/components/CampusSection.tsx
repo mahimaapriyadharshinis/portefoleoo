@@ -5,8 +5,8 @@ export function CampusSection() {
     <section
       id="campus"
       aria-labelledby="campus-title"
-      className="mx-auto w-full max-w-[1360px] lg:pl-36"
-      style={{ padding: "clamp(88px, 13vh, 160px) var(--pad)" }}
+      className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:pl-44 lg:pr-12"
+      style={{ paddingTop: "clamp(88px, 13vh, 160px)", paddingBottom: "clamp(88px, 13vh, 160px)" }}
     >
       <div className="scroll-reveal rule-draw mb-12 flex flex-wrap items-baseline justify-between gap-4 pb-8">
         <div>

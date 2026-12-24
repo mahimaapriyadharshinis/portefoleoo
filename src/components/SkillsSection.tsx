@@ -26,10 +26,10 @@ export function SkillsSection() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="mx-auto w-full max-w-[1360px] lg:pl-36"
-      style={{ padding: "clamp(88px, 13vh, 160px) var(--pad)" }}
+      className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:pl-44 lg:pr-12"
+      style={{ paddingTop: "clamp(88px, 13vh, 160px)", paddingBottom: "clamp(88px, 13vh, 160px)" }}
     >
-      {/* anshveersingh.in sticky left filter rail + wide tactile tag cloud */}
+      {/* Sticky left filter rail + wide tactile tag cloud */}
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(240px,340px)_1fr] lg:gap-[6vw]">
         <aside className="scroll-reveal lg:sticky lg:top-24 lg:self-start">
           <span className="section-eyebrow">03 &mdash; Skills</span>

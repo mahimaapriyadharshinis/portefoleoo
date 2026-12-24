@@ -16,8 +16,8 @@ export function BeyondCodeSection() {
     <section
       id="beyond"
       aria-labelledby="beyond-title"
-      className="mx-auto w-full max-w-[1360px] lg:pl-36"
-      style={{ padding: "clamp(88px, 13vh, 160px) var(--pad)" }}
+      className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:pl-44 lg:pr-12"
+      style={{ paddingTop: "clamp(88px, 13vh, 160px)", paddingBottom: "clamp(88px, 13vh, 160px)" }}
     >
       <div className="scroll-reveal rule-draw mb-12 pb-8">
         <span className="section-eyebrow">Beyond code</span>
@@ -30,7 +30,7 @@ export function BeyondCodeSection() {
         </h2>
       </div>
 
-      {/* anshveersingh.in wide 12-column bento grid in dark ennisz slate */}
+      {/* Wide 12-column bento grid */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
         <article className="scroll-reveal surface-card surface-card-interactive flex min-h-[260px] flex-col justify-between p-7 md:col-span-7 sm:p-8">
           <div>

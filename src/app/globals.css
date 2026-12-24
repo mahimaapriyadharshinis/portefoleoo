@@ -20,7 +20,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Exact ennisz.com 2-color palette — Light default (matches uploaded screenshots) */
+/* Primary 2-color palette — Light default */
 :root,
 html[data-theme="light"] {
   --bg: #e4e2df;
@@ -36,7 +36,7 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
-/* Exact ennisz.com Dark counterpart (via quiet bottom-left Mode toggle) */
+/* Dark Mode counterpart (via bottom-left Mode toggle) */
 html[data-theme="dark"] {
   --bg: #0a0a0d;
   --bg-raised: #15161c;
@@ -130,7 +130,7 @@ html[data-theme="dark"] .rail-adaptive[data-over-ink="true"] {
   --radius-small: 16px;
   --radius-large: 20px;
   --pad: clamp(20px, 4vw, 60px);
-  /* Exact damped spring easing from ennisz.com */
+  /* Damped spring easing curve */
   --ease-spring: linear(
     0, 0.0496, 0.1616, 0.2972, 0.4331, 0.5571, 0.6635, 0.7509, 0.8202, 0.8736,
     0.9137, 0.9429, 0.9638, 0.9782, 0.988, 0.9943, 0.9982, 1.0004, 1.0016,
@@ -297,7 +297,7 @@ a.kbd-cap:active {
   backdrop-filter: blur(12px);
 }
 
-/* Overlapping editorial page-sheet transitions (anshveersingh.in feel) */
+/* Overlapping rounded section sheet transitions */
 .sheet-band {
   position: relative;
   border-radius: 28px 28px 0 0;
@@ -326,7 +326,7 @@ html[data-theme="dark"] .sheet-band {
   transition: background-color 350ms var(--ease-out);
 }
 
-/* Horizontal rule draw-in on scroll (anshveersingh.in signature detail) */
+/* Horizontal rule draw-in on scroll */
 .rule-draw {
   position: relative;
 }
@@ -348,7 +348,7 @@ html[data-theme="dark"] .sheet-band {
   transform: scaleX(1);
 }
 
-/* Continuous scroll-reveal (crisp anshveersingh editorial slide + faint settle) */
+/* Continuous scroll-reveal (slide + settle) */
 .scroll-reveal {
   opacity: 0;
   transform: translate3d(0, 26px, 0);
@@ -497,6 +497,64 @@ html[data-theme="dark"] .sheet-band {
 :focus-visible {
   outline: 1px solid color-mix(in srgb, var(--fg) 55%, transparent);
   outline-offset: 3px;
+}
+
+/* Clean single-page printable résumé layout */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  main,
+  aside,
+  nav,
+  canvas,
+  .scroll-progress-bar,
+  .print-hide {
+    display: none !important;
+  }
+  .print-overlay {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+  }
+  .print-sheet {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .print-body {
+    overflow: visible !important;
+    padding: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
+    color: #111111 !important;
+  }
+  .print-body * {
+    color: #111111 !important;
+    border-color: #d1d5db !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

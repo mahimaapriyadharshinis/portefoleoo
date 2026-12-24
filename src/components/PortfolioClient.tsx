@@ -43,7 +43,7 @@ export function PortfolioClient() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Sync exact ennisz.com Light (#e4e2df / #1c1a17) <-> Dark (#0a0a0d / #e3e5ea)
+  // Sync Light (#e4e2df / #1c1a17) <-> Dark (#0a0a0d / #e3e5ea) theme attribute
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
@@ -122,7 +122,7 @@ export function PortfolioClient() {
     return () => obs.disconnect();
   }, []);
 
-  // Top hairline scroll progress bar + subtle ennisz dust drift sync
+  // Top hairline scroll progress bar sync
   useEffect(() => {
     const onScroll = () => {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -211,7 +211,7 @@ export function PortfolioClient() {
 
   return (
     <div ref={rootRef} className="relative min-h-screen bg-bg text-fg">
-      {/* anshveersingh.in top 2px adaptive scroll progress hairline */}
+      {/* Top 2px adaptive scroll progress hairline */}
       <div
         aria-hidden="true"
         data-over-ink={overInk ? "true" : "false"}
@@ -219,7 +219,7 @@ export function PortfolioClient() {
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
 
-      {/* Subtle ennisz.com dust whisper layer */}
+      {/* Subtle ambient dust layer */}
       <DustStageCanvas pulse={pulse} overInk={overInk} />
 
       <LeftRail

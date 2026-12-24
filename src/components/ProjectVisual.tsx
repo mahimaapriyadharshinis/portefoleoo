@@ -8,7 +8,7 @@ interface ProjectVisualProps {
   className?: string;
 }
 
-/** Strict 2-color theme-aware minimal schematics matching ennisz.com */
+/** Minimal 2-color theme-aware project schematics */
 export function ProjectVisual({
   kind,
   compact = false,

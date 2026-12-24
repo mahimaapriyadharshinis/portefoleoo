@@ -19,7 +19,7 @@ interface LeftRailProps {
 }
 
 /**
- * Exact ennisz.com floating left-edge vertical index with gliding dot +
+ * Floating left-edge vertical section index with gliding dot +
  * bottom-left Mode Light/Dark switch (automatically adapts contrast over
  * alternating #e4e2df paper and #1c1a17 ink bands).
  */
@@ -110,7 +110,7 @@ export function LeftRail({
         </button>
       </aside>
 
-      {/* Bottom-left Mode toggle matching screenshots 2 & 4 */}
+      {/* Bottom-left Mode toggle */}
       <button
         type="button"
         data-over-ink={overInk ? "true" : "false"}

@@ -28,14 +28,14 @@ export function AboutSection() {
     <section
       id="about"
       aria-label="About"
-      style={{ padding: "clamp(96px, 14vh, 180px) var(--pad)" }}
-      className="mx-auto w-full max-w-[1360px] lg:pl-36"
+      style={{ paddingTop: "clamp(96px, 14vh, 180px)", paddingBottom: "clamp(96px, 14vh, 180px)" }}
+      className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:pl-44 lg:pr-12"
     >
       <div className="scroll-reveal mb-8 flex flex-wrap items-center justify-between gap-4">
         <span className="section-eyebrow">About</span>
       </div>
 
-      {/* anshveersingh.in wide manifesto with inline rounded-pill portrait */}
+      {/* Wide manifesto with inline rounded-pill portrait */}
       <h2
         className="scroll-reveal max-w-[20ch] font-medium tracking-[-0.035em] text-fg"
         style={{ fontSize: "clamp(32px, 5vw, 76px)", lineHeight: 1.07 }}
@@ -88,7 +88,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      {/* anshveersingh.in monumental By the Numbers row with animated top hairline bars */}
+      {/* By the Numbers row with animated top hairline bars */}
       <div
         ref={statsRef}
         className="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"

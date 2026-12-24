@@ -61,14 +61,14 @@ export function ResumeNoticeModal({ isOpen, onClose }: ResumeNoticeModalProps) {
       aria-labelledby="resume-view-title"
       data-open={open ? "true" : "false"}
       onClick={onClose}
-      className="overlay-scrim fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
+      className="overlay-scrim print-overlay fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
     >
       <div
         data-open={open ? "true" : "false"}
         onClick={(e) => e.stopPropagation()}
-        className="palette-sheet flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[20px] border border-line-soft bg-bg-raised text-fg shadow-[0_30px_90px_rgba(0,0,0,0.4)]"
+        className="palette-sheet print-sheet flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[20px] border border-line-soft bg-bg-raised text-fg shadow-[0_30px_90px_rgba(0,0,0,0.4)]"
       >
-        <div className="flex items-center justify-between border-b border-line-soft px-6 py-4">
+        <div className="print-hide flex items-center justify-between border-b border-line-soft px-6 py-4">
           <span id="resume-view-title" className="font-mono text-[11.5px] text-fg-faint">
             Résumé &middot; {SITE_PROFILE.name}
           </span>
@@ -92,7 +92,7 @@ export function ResumeNoticeModal({ isOpen, onClose }: ResumeNoticeModalProps) {
           </div>
         </div>
 
-        <div className="space-y-6 overflow-y-auto px-6 py-6 text-[13.5px] leading-relaxed sm:px-8">
+        <div className="print-body space-y-5 overflow-y-auto px-6 py-6 text-[13.5px] leading-relaxed sm:px-8">
           <header className="border-b border-line-soft pb-4">
             <h2 className="text-2xl font-semibold tracking-tight text-fg">
               {SITE_PROFILE.name}

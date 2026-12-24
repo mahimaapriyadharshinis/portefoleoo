@@ -34,7 +34,7 @@ function gaussian(): number {
 }
 
 /**
- * Refined ennisz.com-style monochrome dust engine:
+ * Subtle monochrome dust layer:
  * Fine chalk-white (#e3e5ea) micro-grains drift across #0a0a0d with gentle
  * curl turbulence — dissolving smoothly from the click origin and softly
  * re-settling onto the incoming chapter band. No neon lasers or gimmicks.
@@ -60,7 +60,7 @@ export function DustStageCanvas({
 
     const w = window.innerWidth;
     const h = window.innerHeight;
-    // Dialed-back subtle ennisz.com whisper (supports crisp sheet glides without overpowering)
+    // Subtle section-jump dust burst supporting the overlapping sheet glides
     const count = w < 640 ? 90 : 160;
     const batch: DustGrain[] = [];
 
