@@ -43,6 +43,7 @@ function smoothstep(t: number): number {
 export function CodeDustInterlude() {
   const containerRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const titleRef = useRef<HTMLParagraphElement>(null);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -235,15 +236,27 @@ export function CodeDustInterlude() {
         "28, 26, 23";
 
       const p = progress;
-      // Typing phase: 0.05 -> 0.58 | Hold: 0.58 -> 0.74 | Dissolve burst: 0.74 -> 1.0
-      const typeHead = Math.max(0, Math.min(1.04, (p - 0.05) / 0.53));
-      const dissolve = smoothstep((p - 0.74) / 0.26);
+      // Clean pure-paper opening -> dots slowly awaken (0.10..0.28) -> type (0.16..0.64) -> hold -> dissolve (0.78..1.0)
+      const dotFadeIn = reducedMotion ? 1 : smoothstep((p - 0.08) / 0.2);
+      const typeHead = Math.max(0, Math.min(1.04, (p - 0.16) / 0.48));
+      const dissolve = smoothstep((p - 0.78) / 0.22);
+      const dissolveFadeOut = 1 - smoothstep((p - 0.84) / 0.16);
+
+      // Keep centered headline dominant on entry, softly yielding as code types in
+      if (titleRef.current && !reducedMotion) {
+        const yieldCode = smoothstep((p - 0.2) / 0.2);
+        const returnEnd = smoothstep((p - 0.78) / 0.16);
+        const titleOp = 1 - yieldCode * 0.82 * (1 - returnEnd);
+        const titleScale = 1 - yieldCode * 0.04 * (1 - returnEnd);
+        titleRef.current.style.opacity = titleOp.toFixed(3);
+        titleRef.current.style.transform = `scale(${titleScale.toFixed(3)})`;
+      }
 
       // Compute active dotted cursor position tracking the typing frontier
       let cursorX = w * 0.5;
       let cursorY = h * 0.5;
       let cursorH = 32;
-      let showCursor = !reducedMotion && p > 0.04 && p < 0.76;
+      let showCursor = !reducedMotion && p > 0.15 && p < 0.8;
 
       if (showCursor && lineMeta.length > 0) {
         const nonEmpty = CODE_LINES.map((l, i) => (l.trim() ? i : -1)).filter((i) => i >= 0);
@@ -263,49 +276,72 @@ export function CodeDustInterlude() {
         }
       }
 
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        const typedAmt = smoothstep((typeHead - d.order + 0.055) / 0.08);
-        const locked = typedAmt * (1 - dissolve);
+      // Skip drawing entirely during the pure clean-paper opening
+      const globalAlpha = dotFadeIn * dissolveFadeOut;
+      if (globalAlpha > 0.004) {
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          const typedAmt = smoothstep((typeHead - d.order + 0.055) / 0.08);
+          const locked = typedAmt * (1 - dissolve);
 
-        // Ambient gentle drift when in dust state
-        const driftX = reducedMotion ? 0 : Math.sin(time * 0.45 + d.seed) * 14 * (1 - locked);
-        const driftY = reducedMotion ? 0 : Math.cos(time * 0.38 + d.seed) * 12 * (1 - locked);
+          // Ambient gentle drift when in dust state
+          const driftX = reducedMotion ? 0 : Math.sin(time * 0.45 + d.seed) * 14 * (1 - locked);
+          const driftY = reducedMotion ? 0 : Math.cos(time * 0.38 + d.seed) * 12 * (1 - locked);
 
-        // Outward burst vector during dissolve phase
-        const outX = (d.dx - w * 0.5) * 1.28 + w * 0.5;
-        const outY = (d.dy - h * 0.5) * 1.28 + h * 0.5;
-        const dustX = dissolve > 0 ? d.dx + (outX - d.dx) * dissolve : d.dx;
-        const dustY = dissolve > 0 ? d.dy + (outY - d.dy) * dissolve : d.dy;
+          // Outward burst vector during dissolve phase
+          const outX = (d.dx - w * 0.5) * 1.28 + w * 0.5;
+          const outY = (d.dy - h * 0.5) * 1.28 + h * 0.5;
+          const dustX = dissolve > 0 ? d.dx + (outX - d.dx) * dissolve : d.dx;
+          const dustY = dissolve > 0 ? d.dy + (outY - d.dy) * dissolve : d.dy;
 
-        const tx = dustX + driftX + (d.hx - (dustX + driftX)) * locked;
-        const ty = dustY + driftY + (d.hy - (dustY + driftY)) * locked;
+          const tx = dustX + driftX + (d.hx - (dustX + driftX)) * locked;
+          const ty = dustY + driftY + (d.hy - (dustY + driftY)) * locked;
 
-        if (!reducedMotion) {
-          d.vx += (tx - d.x) * 0.16;
-          d.vy += (ty - d.y) * 0.16;
-          d.vx *= 0.72;
-          d.vy *= 0.72;
-          d.x += d.vx;
-          d.y += d.vy;
-        } else {
-          d.x = tx;
-          d.y = ty;
+          if (!reducedMotion) {
+            d.vx += (tx - d.x) * 0.16;
+            d.vy += (ty - d.y) * 0.16;
+            d.vx *= 0.72;
+            d.vy *= 0.72;
+            d.x += d.vx;
+            d.y += d.vy;
+          } else {
+            d.x = tx;
+            d.y = ty;
+          }
+
+          // Keep untyped background specks subtle & fade behind desktop left rail
+          const dustAlpha = 0.12 * (1 - dissolve * 0.4);
+          const baseAlpha = dustAlpha + (d.alpha * 0.9 - dustAlpha) * locked;
+          const railFade =
+            w >= 1024 && d.x < 168
+              ? Math.max(0.08, (d.x - 108) / 60)
+              : 1;
+          // Clear specks softly behind centered headline during early entry
+          const titleClear =
+            p < 0.28
+              ? Math.min(
+                  1,
+                  Math.max(
+                    0.1,
+                    Math.hypot((d.x - w * 0.5) / 260, (d.y - h * 0.5) / 64),
+                  ),
+                )
+              : 1;
+
+          const finalAlpha = baseAlpha * globalAlpha * railFade * titleClear;
+          if (finalAlpha < 0.01) continue;
+
+          ctx.fillStyle = `rgba(${rgb}, ${finalAlpha})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.size * (0.68 + locked * 0.34), 0, Math.PI * 2);
+          ctx.fill();
         }
-
-        const dustAlpha = 0.24 * (1 - dissolve * 0.55);
-        const finalAlpha = dustAlpha + (d.alpha - dustAlpha) * locked;
-
-        ctx.fillStyle = `rgba(${rgb}, ${Math.max(0.06, finalAlpha)})`;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.size * (0.7 + locked * 0.32), 0, Math.PI * 2);
-        ctx.fill();
       }
 
       // Draw dense dotted vertical typewriter cursor bar tracking the active char
-      if (showCursor) {
+      if (showCursor && globalAlpha > 0.05) {
         const barW = Math.max(4, cursorH * 0.14);
-        ctx.fillStyle = `rgba(${rgb}, 0.88)`;
+        ctx.fillStyle = `rgba(${rgb}, ${0.88 * globalAlpha})`;
         for (let k = 0; k < cursorSeeds.length; k++) {
           const cs = cursorSeeds[k];
           const cxDot = cursorX + cs.ox * barW + Math.sin(time * 2.2 + cs.p) * 0.7;
@@ -343,13 +379,20 @@ export function CodeDustInterlude() {
           className="pointer-events-none absolute inset-0 z-0 h-full w-full"
         />
 
-        {/* Quiet centered thesis line anchored over the stippled code field */}
-        <p className="pointer-events-none relative z-10 px-6 text-center text-[18px] font-medium tracking-[-0.025em] text-fg sm:text-[22px]">
+        {/* Prominent centered thesis line commanding the pure paper opening */}
+        <p
+          ref={titleRef}
+          className="pointer-events-none relative z-10 px-6 text-center font-medium tracking-[-0.036em] text-fg transition-[opacity,transform] duration-150 will-change-[opacity,transform]"
+          style={{
+            fontSize: "clamp(28px, 4.4vw, 56px)",
+            lineHeight: 1.08,
+          }}
+        >
           <span
-            className="inline-block rounded-full px-5 py-1.5"
+            className="inline-block px-6 py-2"
             style={{
               background:
-                "radial-gradient(ellipse closest-side, color-mix(in srgb, var(--bg) 82%, transparent) 60%, transparent 100%)",
+                "radial-gradient(ellipse closest-side, color-mix(in srgb, var(--bg) 88%, transparent) 62%, transparent 100%)",
             }}
           >
             Then I write it in code.
