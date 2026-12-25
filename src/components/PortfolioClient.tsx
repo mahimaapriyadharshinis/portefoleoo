@@ -9,6 +9,7 @@ import { ParticleMorphHero } from "./ParticleMorphHero";
 import { AboutSection } from "./AboutSection";
 import { WorkSection } from "./WorkSection";
 import { CampusSection } from "./CampusSection";
+import { CodeDustInterlude } from "./CodeDustInterlude";
 import { SkillsSection } from "./SkillsSection";
 import { ExperienceSection } from "./ExperienceSection";
 import { BeyondCodeSection } from "./BeyondCodeSection";
@@ -272,8 +273,9 @@ export function PortfolioClient() {
           <CampusSection />
         </div>
 
-        {/* Overlapping LIGHT PAPER sheet: 04 Skills */}
+        {/* Overlapping LIGHT PAPER sheet: Code typewriter interlude -> 04 Skills */}
         <div className="surface-paper sheet-band z-[5] pb-10">
+          <CodeDustInterlude />
           <SkillsSection />
         </div>
 

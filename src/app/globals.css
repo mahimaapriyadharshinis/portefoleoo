@@ -297,16 +297,16 @@ a.kbd-cap:active {
   backdrop-filter: blur(12px);
 }
 
-/* Overlapping rounded section sheet transitions */
+/* Pure flat 90° section cuts — sharp alternating polarity with zero card chrome */
 .sheet-band {
   position: relative;
-  border-radius: 28px 28px 0 0;
-  margin-top: -28px;
-  box-shadow: 0 -20px 60px -24px rgba(0, 0, 0, 0.16);
+  border-radius: 0;
+  margin-top: 0;
+  box-shadow: none;
 }
 
 html[data-theme="dark"] .sheet-band {
-  box-shadow: 0 -24px 64px -20px rgba(0, 0, 0, 0.55);
+  box-shadow: none;
 }
 
 .sheet-band-first {
@@ -730,9 +730,51 @@ html[data-theme="dark"] .sheet-band {
   transform: scaleX(1);
 }
 
+/* Classic vertical slot-roll hover for Skills index */
+.skill-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.skill-roll-a,
+.skill-roll-b {
+  display: block;
+  transition: transform 420ms var(--ease-spring);
+}
+
+.skill-roll-b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate3d(0, 108%, 0);
+}
+
+.skill-roll:hover .skill-roll-a,
+.skill-roll:focus-visible .skill-roll-a {
+  transform: translate3d(0, -108%, 0);
+}
+
+.skill-roll:hover .skill-roll-b,
+.skill-roll:focus-visible .skill-roll-b {
+  transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .skill-roll-a,
+  .skill-roll-b {
+    transition: none !important;
+  }
+  .skill-roll:hover .skill-roll-a,
+  .skill-roll:focus-visible .skill-roll-a {
+    transform: none !important;
+  }
+  .skill-roll-b {
+    display: none !important;
   }
   .marquee-track,
   .marquee-word,

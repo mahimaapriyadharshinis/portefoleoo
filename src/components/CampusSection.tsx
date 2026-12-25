@@ -141,14 +141,26 @@ export function CampusSection() {
         </div>
       </div>
 
-      {/* Quiet bottom schooling line */}
-      <div className="scroll-reveal mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line-soft pt-6 font-mono text-[11.5px] text-fg-faint">
-        <span>
-          {CAMPUS_INFO.schooling
-            .map((item) => `${item.label}: ${item.score}`)
-            .join(" \u00b7 ")}
+      {/* Prominent schooling baseline row */}
+      <div className="scroll-reveal mt-16 flex flex-wrap items-baseline justify-between gap-6 border-t border-line-soft pt-7">
+        <div className="flex flex-wrap items-baseline gap-x-10 gap-y-3">
+          {CAMPUS_INFO.schooling.map((item) => (
+            <div key={item.label} className="flex items-baseline gap-3">
+              <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-fg-faint">
+                {item.label}
+              </span>
+              <span
+                className="font-medium tracking-[-0.03em] text-fg tabular-nums"
+                style={{ fontSize: "clamp(22px, 2.2vw, 30px)", lineHeight: 1 }}
+              >
+                {item.score}
+              </span>
+            </div>
+          ))}
+        </div>
+        <span className="font-mono text-[11.5px] text-fg-faint">
+          Expected graduation: 2028
         </span>
-        <span>{CAMPUS_INFO.expected}</span>
       </div>
     </section>
   );

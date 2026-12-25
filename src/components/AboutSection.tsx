@@ -1,8 +1,31 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SITE_PROFILE, STATS } from "@/data/portfolio";
+import { SITE_PROFILE } from "@/data/portfolio";
 import { DustManifesto } from "./DustManifesto";
+
+const PRINCIPLES = [
+  {
+    index: "01",
+    title: "Understand",
+    detail: "I learn how it works before I build on it.",
+  },
+  {
+    index: "02",
+    title: "Build",
+    detail: "From database to interface, end to end.",
+  },
+  {
+    index: "03",
+    title: "Test",
+    detail: "\u201cIt works\u201d needs proof.",
+  },
+  {
+    index: "04",
+    title: "Improve",
+    detail: "Measure, fix, repeat.",
+  },
+];
 
 export function AboutSection() {
   const statsRef = useRef<HTMLDivElement>(null);
@@ -75,13 +98,13 @@ export function AboutSection() {
         </div>
       </div>
 
-      {/* By the Numbers row with animated top hairline bars */}
+      {/* 4-step process row with animated top hairline bars */}
       <div
         ref={statsRef}
         className="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
       >
-        {STATS.map((stat, idx) => (
-          <div key={stat.label} className="relative min-w-0 pt-7">
+        {PRINCIPLES.map((item, idx) => (
+          <div key={item.title} className="relative min-w-0 pt-7">
             <span
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-[1px] bg-line-soft"
@@ -95,18 +118,17 @@ export function AboutSection() {
                 transitionTimingFunction: "var(--ease-spring)",
               }}
             />
-            <p
-              className="whitespace-nowrap font-medium tracking-[-0.045em] text-fg tabular-nums"
-              style={{ fontSize: "clamp(36px, 3.7vw, 58px)", lineHeight: 0.96 }}
-            >
-              {stat.value}
-              {stat.suffix && (
-                <span className="text-[0.78em] font-normal text-fg-faint">{stat.suffix}</span>
-              )}
+            <p className="font-mono text-[10.5px] tabular-nums text-fg-faint">
+              {item.index}
             </p>
-            <p className="mt-3 text-[15px] font-medium text-fg">{stat.label}</p>
-            <p className="mt-0.5 font-mono text-[11px] text-fg-faint">
-              {stat.detail}
+            <p
+              className="mt-3 font-medium tracking-[-0.035em] text-fg"
+              style={{ fontSize: "clamp(28px, 2.8vw, 40px)", lineHeight: 1.05 }}
+            >
+              {item.title}
+            </p>
+            <p className="mt-2.5 max-w-[26ch] text-[14.5px] leading-[1.55] text-fg-muted">
+              {item.detail}
             </p>
           </div>
         ))}
