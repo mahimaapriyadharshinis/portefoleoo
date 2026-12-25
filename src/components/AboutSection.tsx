@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE_PROFILE, STATS } from "@/data/portfolio";
+import { DustManifesto } from "./DustManifesto";
 
 export function AboutSection() {
   const statsRef = useRef<HTMLDivElement>(null);
@@ -34,14 +35,8 @@ export function AboutSection() {
         <span className="section-eyebrow">About</span>
       </div>
 
-      {/* Wide editorial manifesto */}
-      <h2
-        className="scroll-reveal max-w-[20ch] font-medium tracking-[-0.035em] text-fg"
-        style={{ fontSize: "clamp(32px, 5vw, 76px)", lineHeight: 1.07 }}
-      >
-        Third-year CSE student at VIT Vellore, interned at Titan, building LLM
-        applications and full-stack products.
-      </h2>
+      {/* Sculpted editorial manifesto with dust-condense reveal */}
+      <DustManifesto />
 
       {/* Facts ledger */}
       <div className="scroll-reveal mt-12 grid grid-cols-1 gap-6 border-t border-line-soft pt-7 sm:grid-cols-2 lg:grid-cols-4">
@@ -83,10 +78,10 @@ export function AboutSection() {
       {/* By the Numbers row with animated top hairline bars */}
       <div
         ref={statsRef}
-        className="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"
+        className="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
       >
         {STATS.map((stat, idx) => (
-          <div key={stat.label} className="relative pt-7">
+          <div key={stat.label} className="relative min-w-0 pt-7">
             <span
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-[1px] bg-line-soft"
@@ -101,12 +96,12 @@ export function AboutSection() {
               }}
             />
             <p
-              className="font-medium tracking-[-0.045em] text-fg tabular-nums"
-              style={{ fontSize: "clamp(46px, 5.4vw, 88px)", lineHeight: 0.94 }}
+              className="whitespace-nowrap font-medium tracking-[-0.045em] text-fg tabular-nums"
+              style={{ fontSize: "clamp(36px, 3.7vw, 58px)", lineHeight: 0.96 }}
             >
               {stat.value}
               {stat.suffix && (
-                <span className="text-fg-faint font-normal">{stat.suffix}</span>
+                <span className="text-[0.78em] font-normal text-fg-faint">{stat.suffix}</span>
               )}
             </p>
             <p className="mt-3 text-[15px] font-medium text-fg">{stat.label}</p>

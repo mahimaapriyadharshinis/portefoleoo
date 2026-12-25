@@ -119,16 +119,16 @@ export function DustStageCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const keep = grainsRef.current.filter((g) => g.kind !== "ambient");
-      const count = w < 640 ? 18 : 34;
+      const count = w < 640 ? 10 : 18;
       const ambient: DustGrain[] = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.05,
-        vy: -0.03 - Math.random() * 0.05,
+        vx: (Math.random() - 0.5) * 0.035,
+        vy: -0.02 - Math.random() * 0.03,
         tx: 0,
         ty: 0,
-        size: 0.55 + Math.random() * 0.6,
-        alpha: 0.05 + Math.random() * 0.08,
+        size: 0.55 + Math.random() * 0.55,
+        alpha: 0.03 + Math.random() * 0.05,
         life: 0,
         maxLife: 999999,
         delay: 0,
@@ -142,7 +142,7 @@ export function DustStageCanvas({
 
     const onMove = (e: PointerEvent) => {
       const now = performance.now();
-      if (now - lastWake < 32) return;
+      if (now - lastWake < 95) return;
       lastWake = now;
       grainsRef.current.push({
         x: e.clientX + (Math.random() - 0.5) * 6,

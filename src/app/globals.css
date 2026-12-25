@@ -373,7 +373,7 @@ html[data-theme="dark"] .sheet-band {
   clip-path: inset(0 0 0 0);
 }
 
-/* Full-bleed calm editorial marquee */
+/* Full-bleed editorial marquee with alternating solid/hollow type + hover spotlight */
 @keyframes marquee-slide {
   from {
     transform: translate3d(0, 0, 0);
@@ -383,15 +383,92 @@ html[data-theme="dark"] .sheet-band {
   }
 }
 
+.marquee-wrap {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+@keyframes marquee-sheen {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
 .marquee-track {
   display: inline-flex;
   white-space: nowrap;
   will-change: transform;
-  animation: marquee-slide 34s linear infinite;
+  animation: marquee-slide 46s linear infinite;
 }
 
 .marquee-wrap:hover .marquee-track {
   animation-play-state: paused;
+}
+
+.marquee-item {
+  transition: opacity 340ms var(--ease-out);
+}
+
+.marquee-track:hover .marquee-item:not(:hover) {
+  opacity: 0.22;
+}
+
+.marquee-word {
+  display: inline-block;
+  padding-bottom: 0.06em;
+  color: transparent;
+  background-image: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--fg) 76%, transparent) 0%,
+    color-mix(in srgb, var(--fg) 76%, transparent) 42%,
+    var(--fg) 50%,
+    color-mix(in srgb, var(--fg) 76%, transparent) 58%,
+    color-mix(in srgb, var(--fg) 76%, transparent) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: marquee-sheen 7.5s ease-in-out infinite;
+  transition:
+    transform 440ms var(--ease-spring),
+    color 280ms var(--ease-out);
+}
+
+.marquee-item:hover .marquee-word {
+  color: var(--fg);
+  background-image: none;
+  animation-play-state: paused;
+  transform: translate3d(0, -2px, 0);
+}
+
+.marquee-sep {
+  display: inline-block;
+  opacity: 0.45;
+  transition:
+    transform 480ms var(--ease-spring),
+    color 320ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+}
+
+.marquee-item:hover .marquee-sep {
+  color: var(--fg);
+  opacity: 1;
+  transform: rotate(22deg);
 }
 
 /* Floating cursor-following Work preview window */
@@ -624,11 +701,41 @@ html[data-theme="dark"] .sheet-band {
   animation: hero-meta-in 0.85s var(--ease-out) both;
 }
 
+/* Razor-sharp unblurred reveals for About manifesto */
+.sharp-wipe {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 780ms var(--ease-spring);
+}
+
+.sharp-wipe[data-in="true"] {
+  clip-path: inset(0 0 0 0);
+}
+
+.sharp-rise {
+  transform: translate3d(0, 108%, 0);
+  transition: transform 720ms var(--ease-spring);
+}
+
+.sharp-rise[data-in="true"] {
+  transform: translate3d(0, 0, 0);
+}
+
+.dust-underline {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 720ms var(--ease-spring);
+}
+
+.dust-underline[data-in="true"] {
+  transform: scaleX(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .marquee-track,
+  .marquee-word,
   .tab-content-in,
   .hero-word,
   .hero-part,
@@ -636,6 +743,9 @@ html[data-theme="dark"] .sheet-band {
   .hero-meta {
     animation: none !important;
   }
+  .sharp-wipe,
+  .sharp-rise,
+  .dust-underline,
   .scroll-reveal,
   .spring-accordion,
   .overlay-scrim,

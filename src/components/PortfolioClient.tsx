@@ -203,7 +203,6 @@ export function PortfolioClient() {
   const marqueeRepeated = [
     ...HERO_MARQUEE_ITEMS,
     ...HERO_MARQUEE_ITEMS,
-    ...HERO_MARQUEE_ITEMS,
   ];
 
   const activeSectionMeta = SECTIONS.find((s) => s.id === activeId);
@@ -242,18 +241,18 @@ export function PortfolioClient() {
         <div className="surface-ink sheet-band z-[2] overflow-hidden border-t border-line-soft pb-10">
           <div
             aria-hidden="true"
-            className="marquee-wrap overflow-hidden border-b border-line-soft py-5 select-none sm:py-6"
+            className="marquee-wrap overflow-hidden border-b border-line-soft py-7 select-none sm:py-9"
           >
             <div className="marquee-track items-center">
               {marqueeRepeated.map((item, i) => (
-                <span key={`${item}-${i}`} className="inline-flex items-center">
+                <span key={`${item}-${i}`} className="marquee-item inline-flex items-center">
                   <span
-                    className="font-medium tracking-[-0.035em] text-fg"
-                    style={{ fontSize: "clamp(26px, 4.4vw, 60px)", lineHeight: 1.05 }}
+                    className="marquee-word font-medium tracking-[-0.036em]"
+                    style={{ fontSize: "clamp(30px, 4.5vw, 62px)", lineHeight: 1.06 }}
                   >
                     {item}
                   </span>
-                  <span className="mx-7 font-mono text-lg text-fg-faint sm:mx-10">
+                  <span className="marquee-sep mx-7 font-mono text-xl text-fg-faint sm:mx-10 sm:text-2xl">
                     /
                   </span>
                 </span>

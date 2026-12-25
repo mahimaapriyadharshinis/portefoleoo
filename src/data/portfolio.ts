@@ -94,11 +94,12 @@ export const NAV_ITEMS = [
 ] as const;
 
 export const HERO_MARQUEE_ITEMS = [
-  "VIT Vellore '28",
-  "AI/ML & Full-Stack",
-  "Ex-Titan Intern",
-  "LLM Applications",
-  "9.22/10 CGPA",
+  "Algorithmic Thinker",
+  "Full-Stack Builder",
+  "Systems Thinker",
+  "AI Engineer in the Making",
+  "Relentless Debugger",
+  "Product-Minded Developer",
 ];
 
 export const STATS: StatItem[] = [

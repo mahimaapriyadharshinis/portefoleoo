@@ -758,15 +758,16 @@ export function ParticleMorphHero() {
           pt.y = ty;
         }
 
-        // Smooth elliptical clearing behind centered typography so words stay razor-sharp
+        // Smooth elliptical clearing behind centered typography + quiet fade behind desktop left rail
         const dxC = pt.x - cx;
         const dyC = pt.y - cy;
         const clearRx = w < 640 ? 175 : 310;
         const clearRy = fromIdx === 0 && rawSeg < 0.5 ? (w < 640 ? 85 : 108) : (w < 640 ? 64 : 84);
         const normDist = Math.hypot(dxC / clearRx, dyC / clearRy);
         const centerFade = normDist < 1 ? 0.14 + normDist * normDist * 0.86 : 1;
+        const railFade = w >= 1024 && pt.x < 168 ? 0.16 + Math.max(0, (pt.x - 108) / 60) * 0.84 : 1;
 
-        ctx.fillStyle = `rgba(${rgb}, ${pt.alpha * alphaFactor * centerFade})`;
+        ctx.fillStyle = `rgba(${rgb}, ${pt.alpha * alphaFactor * centerFade * Math.min(1, railFade)})`;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.size * sizeFactor, 0, Math.PI * 2);
         ctx.fill();
@@ -803,15 +804,8 @@ export function ParticleMorphHero() {
           className="pointer-events-none absolute inset-0 z-0 h-full w-full"
         />
 
-        {/* Quiet top-left identity lockup */}
-        <div className="relative z-10 px-6 pt-6 sm:px-8 sm:pt-7 lg:pl-44">
-          <p className="text-[13.5px] font-medium tracking-[-0.015em] text-fg">
-            S. Mahimaa Priyadharshini
-          </p>
-          <p className="text-[12.5px] text-fg-faint">
-            Software engineer &middot; VIT Vellore &rsquo;28
-          </p>
-        </div>
+        {/* Top spacer keeps headline centered cleanly inside the full-bleed canvas */}
+        <div aria-hidden="true" className="h-6 shrink-0 sm:h-7" />
 
         {/* Soft edge-less radial veil behind typography (adapts automatically in Light & Dark mode) */}
         <div
@@ -962,11 +956,6 @@ export function ParticleMorphHero() {
               {active.index} / 06
             </span>
           </div>
-
-          <p className="shrink-0 whitespace-nowrap text-right text-[11.5px] leading-snug text-fg-faint">
-            <span>Scroll to morph</span>
-            <span className="hidden sm:inline"> &middot; Move cursor to tilt &amp; resonate</span>
-          </p>
         </div>
       </div>
     </section>

@@ -19,9 +19,8 @@ interface LeftRailProps {
 }
 
 /**
- * Floating left-edge vertical section index with gliding dot +
- * bottom-left Mode Light/Dark switch (automatically adapts contrast over
- * alternating #e4e2df paper and #1c1a17 ink bands).
+ * Minimal left-edge chapter navigation with a gliding active dot
+ * and quiet bottom-left Light/Dark switch.
  */
 export function LeftRail({
   chapters,
@@ -42,7 +41,7 @@ export function LeftRail({
   useEffect(() => {
     const el = itemRefs.current[focusedId];
     if (!el) return;
-    setDotY(el.offsetTop + el.offsetHeight / 2 - 2.5);
+    setDotY(el.offsetTop + el.offsetHeight / 2 - 2);
     setDotReady(true);
   }, [focusedId]);
 
@@ -53,18 +52,18 @@ export function LeftRail({
 
   return (
     <>
-      {/* Desktop: vertical left index */}
+      {/* Desktop: clean, minimal vertical index */}
       <aside
         aria-label="Chapters"
         data-over-ink={overInk ? "true" : "false"}
         onMouseLeave={() => setHoverId(null)}
-        className="rail-adaptive fixed left-7 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-start gap-1 transition-colors duration-300 lg:flex"
+        className="rail-adaptive fixed left-7 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-start transition-colors duration-300 lg:flex"
       >
         <div className="relative flex flex-col items-start pl-3.5">
           {dotReady && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 h-[5px] w-[5px] rounded-full bg-fg transition-transform duration-500"
+              className="pointer-events-none absolute left-0 top-0 h-1 w-1 rounded-full bg-fg transition-transform duration-500"
               style={{
                 transform: `translate3d(0, ${dotY}px, 0)`,
                 transitionTimingFunction: "var(--ease-spring)",
@@ -84,53 +83,50 @@ export function LeftRail({
                 aria-current={isActive ? "page" : undefined}
                 onMouseEnter={() => setHoverId(ch.id)}
                 onClick={(e) => handleClick(ch.id, e)}
-                className="group relative flex cursor-pointer items-center py-1 text-left text-[13px]"
+                className={`cursor-pointer py-[5px] text-left text-[12.5px] leading-none tracking-[-0.005em] transition-colors duration-200 ${
+                  isActive
+                    ? "font-medium text-fg"
+                    : "font-normal text-fg-faint/75 hover:text-fg"
+                }`}
               >
-                <span
-                  className="lit-text spring-nudge font-medium tracking-[-0.01em]"
-                  data-lit={isActive ? "true" : "false"}
-                >
-                  <span className="lit-base">{ch.label}</span>
-                  <span aria-hidden="true" className="lit-over">
-                    {ch.label}
-                  </span>
-                </span>
+                {ch.label}
               </button>
             );
           })}
         </div>
 
+        {/* Quiet unboxed command hint */}
         <button
           type="button"
           onClick={onOpenCommand}
-          className="kbd-cap mt-4 ml-3.5 cursor-pointer text-[10px]"
+          className="mt-5 ml-3.5 cursor-pointer font-mono text-[10.5px] tracking-[0.06em] text-fg-faint/70 transition-colors hover:text-fg"
           aria-label="Open command menu"
         >
           ⌘K
         </button>
       </aside>
 
-      {/* Bottom-left Mode toggle */}
+      {/* Bottom-left minimal Mode toggle */}
       <button
         type="button"
         data-over-ink={overInk ? "true" : "false"}
         onClick={onToggleTheme}
         aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-        className="rail-adaptive fixed left-6 bottom-6 z-40 hidden cursor-pointer items-center gap-2 text-[12.5px] font-medium text-fg-muted transition-colors duration-300 hover:text-fg lg:inline-flex"
+        className="rail-adaptive fixed bottom-7 left-7 z-40 hidden cursor-pointer items-center gap-2 text-[12px] text-fg-faint transition-colors duration-300 hover:text-fg lg:inline-flex"
       >
-        <span className="relative flex h-4 w-7 items-center rounded-full border border-fg/25 bg-bg-raised p-0.5">
+        <span className="relative flex h-3.5 w-6 items-center rounded-full border border-fg/25 p-[2px]">
           <span
-            className="h-2.5 w-2.5 rounded-full bg-fg transition-transform duration-300"
+            className="h-2 w-2 rounded-full bg-fg transition-transform duration-300"
             style={{
-              transform: theme === "dark" ? "translateX(12px)" : "translateX(0px)",
+              transform: theme === "dark" ? "translateX(10px)" : "translateX(0px)",
               transitionTimingFunction: "var(--ease-spring)",
             }}
           />
         </span>
-        <span>Mode</span>
+        <span>{theme === "light" ? "Dark" : "Light"}</span>
       </button>
 
-      {/* Mobile bottom pill dock + Mode switch */}
+      {/* Mobile bottom pill dock */}
       <nav
         aria-label="Chapters"
         className="fixed bottom-4 left-1/2 z-40 flex max-w-[94vw] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-line-soft bg-bg-raised/90 p-1.5 backdrop-blur-md lg:hidden no-scrollbar"
