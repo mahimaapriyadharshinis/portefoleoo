@@ -836,7 +836,7 @@ export function ParticleMorphHero() {
                 {["I\u2019m", "S.", "Mahimaa", "Priyadharshini,"].map((word, wi) => (
                   <span
                     key={`name-${wi}`}
-                    className="mr-[0.22em] inline-block overflow-hidden align-bottom last:mr-0"
+                    className="mr-[0.22em] inline-block overflow-hidden pb-[0.14em] align-bottom last:mr-0"
                   >
                     <span
                       className={`hero-word ${wi >= 1 ? "font-semibold" : "font-normal text-fg-muted"}`}
@@ -866,7 +866,7 @@ export function ParticleMorphHero() {
                 {active.lead.split(" ").map((word, wi) => (
                   <span
                     key={`l-${wi}`}
-                    className="mr-[0.24em] inline-block overflow-hidden align-bottom"
+                    className="mr-[0.24em] inline-block overflow-hidden pb-[0.14em] align-bottom"
                   >
                     <span
                       className="hero-word"
@@ -881,7 +881,7 @@ export function ParticleMorphHero() {
                   return (
                     <span
                       key={`a-${wi}`}
-                      className="mr-[0.24em] inline-block overflow-hidden align-bottom last:mr-0"
+                      className="mr-[0.24em] inline-block overflow-hidden pb-[0.14em] align-bottom last:mr-0"
                     >
                       <span
                         className={`hero-word ${
@@ -903,7 +903,7 @@ export function ParticleMorphHero() {
                   {active.line2.split(" ").map((word, wi) => (
                     <span
                       key={`s2-${wi}`}
-                      className="mr-[0.24em] inline-block overflow-hidden align-bottom last:mr-0"
+                      className="mr-[0.24em] inline-block overflow-hidden pb-[0.14em] align-bottom last:mr-0"
                     >
                       <span
                         className="hero-word"

@@ -735,6 +735,8 @@ html[data-theme="dark"] .sheet-band {
   position: relative;
   display: inline-block;
   overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
   vertical-align: bottom;
 }
 

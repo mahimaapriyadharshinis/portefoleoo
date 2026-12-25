@@ -1,128 +1,168 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { BEYOND_CODE } from "@/data/portfolio";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
+const REPO_URLS: Record<string, string> = {
+  "apple-picking-paper":
+    "https://github.com/mahimaapriyadharshinis/ur_gz_apple_gripper",
+};
+
+/**
+ * Compact 3-column horizontal editorial band for 06 Beyond Classroom.
+ * Pure light-paper typography with masked baseline text reveals,
+ * oversized numerals, and subtle focus dimming — zero boxes or clutter.
+ */
 export function BeyondCodeSection() {
-  const [lit, setLit] = useState<number[]>([2, 6, 7, 8, 10, 12, 14, 17, 22]);
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const [revealed, setRevealed] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  const toggle = (idx: number) => {
-    setLit((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+  useEffect(() => {
+    if (reducedMotion) {
+      setRevealed(true);
+      return;
+    }
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setRevealed(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.18 },
     );
-  };
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [reducedMotion]);
 
   return (
     <section
+      ref={sectionRef}
       id="beyond"
       aria-labelledby="beyond-title"
       className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:pl-44 lg:pr-12"
-      style={{ paddingTop: "clamp(88px, 13vh, 160px)", paddingBottom: "clamp(88px, 13vh, 160px)" }}
+      style={{
+        paddingTop: "clamp(72px, 9vh, 112px)",
+        paddingBottom: "clamp(72px, 9vh, 112px)",
+      }}
     >
-      <div className="scroll-reveal rule-draw mb-12 pb-8">
-        <span className="section-eyebrow">Beyond code</span>
-        <h2
-          id="beyond-title"
-          className="mt-3 font-medium tracking-[-0.04em] text-fg"
-          style={{ fontSize: "clamp(36px, 5.4vw, 80px)", lineHeight: 0.98 }}
-        >
-          Research, open source &amp; leadership
-        </h2>
+      {/* Header aligned with LeftRail (06 — Beyond) */}
+      <div
+        className="rule-draw mb-12 flex flex-col justify-between gap-3 pb-6 sm:flex-row sm:items-end"
+        data-in={revealed ? "true" : "false"}
+      >
+        <div>
+          <span className="section-eyebrow">06 &mdash; Beyond</span>
+          <h2
+            id="beyond-title"
+            className="mt-2 font-medium tracking-[-0.042em] text-fg"
+            style={{ fontSize: "clamp(34px, 4.6vw, 62px)", lineHeight: 1.12 }}
+          >
+            <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+              <span
+                className="sharp-rise inline-block"
+                data-in={revealed ? "true" : "false"}
+              >
+                Beyond Classroom
+              </span>
+            </span>
+          </h2>
+        </div>
+        <span className="font-mono text-[11px] text-fg-faint">
+          Research &middot; Open source &middot; Leadership
+        </span>
       </div>
 
-      {/* Wide 12-column bento grid */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-        <article className="scroll-reveal surface-card surface-card-interactive flex min-h-[260px] flex-col justify-between p-7 md:col-span-7 sm:p-8">
-          <div>
-            <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
-              <span>01 / Research</span>
-              <span className="rounded-full border border-line-soft bg-bg px-3 py-1 text-fg-muted">
-                {BEYOND_CODE[0].status}
-              </span>
-            </div>
-            <h3 className="mt-5 text-2xl font-medium tracking-[-0.025em] text-fg sm:text-3xl">
-              {BEYOND_CODE[0].title}
-            </h3>
-            <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-fg-muted">
-              {BEYOND_CODE[0].summary}
-            </p>
-          </div>
-          <div className="mt-8 flex items-baseline justify-between border-t border-line-soft pt-4">
-            <span className="font-mono text-[11px] text-fg-faint">
-              Simulated pick success
-            </span>
-            <span className="font-mono text-lg font-medium text-fg">
-              {BEYOND_CODE[0].detail}
-            </span>
-          </div>
-        </article>
+      {/* Unique horizontal 3-column triptych — calm contrast to tall vertical sections */}
+      <div
+        onMouseLeave={() => setHoveredId(null)}
+        className="grid grid-cols-1 divide-y divide-line-soft md:grid-cols-3 md:divide-x md:divide-y-0"
+      >
+        {BEYOND_CODE.map((item, idx) => {
+          const repoUrl = REPO_URLS[item.id];
+          const isHovered = hoveredId === item.id;
+          const dimmed = hoveredId !== null && !isHovered;
 
-        <div className="scroll-reveal surface-card flex min-h-[260px] flex-col justify-between p-7 md:col-span-5">
-          <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
-            <span>Signal Matrix</span>
-            <span className="text-fg-muted">{lit.length}/25</span>
-          </div>
+          return (
+            <article
+              key={item.id}
+              onMouseEnter={() => setHoveredId(item.id)}
+              className={`flex flex-col justify-between py-7 transition-opacity duration-300 first:pt-0 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0 ${
+                dimmed ? "opacity-35" : "opacity-100"
+              }`}
+            >
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span
+                    className={`font-light leading-none tracking-[-0.05em] tabular-nums transition-colors duration-300 ${
+                      isHovered ? "text-fg" : "text-fg/22"
+                    }`}
+                    style={{ fontSize: "clamp(30px, 3vw, 42px)" }}
+                  >
+                    {item.index}
+                  </span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
+                    {item.category}
+                  </span>
+                </div>
 
-          <div className="mx-auto my-5 grid grid-cols-5 gap-2">
-            {Array.from({ length: 25 }, (_, i) => {
-              const on = lit.includes(i);
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => toggle(i)}
-                  aria-label={`Toggle signal tile ${i + 1}`}
-                  className={`h-8 w-8 cursor-pointer rounded-lg border transition-all duration-300 ${
-                    on
-                      ? "border-fg bg-fg"
-                      : "border-line-soft bg-bg hover:border-fg/35"
-                  }`}
-                  style={{ transitionTimingFunction: "var(--ease-spring)" }}
-                />
-              );
-            })}
-          </div>
+                <h3
+                  className="mt-5 font-medium tracking-[-0.03em] text-fg transition-transform duration-300"
+                  style={{
+                    fontSize: "clamp(21px, 2vw, 26px)",
+                    lineHeight: 1.15,
+                    transform: isHovered
+                      ? "translate3d(3px, 0, 0)"
+                      : "translate3d(0, 0, 0)",
+                    transitionTimingFunction: "var(--ease-spring)",
+                  }}
+                >
+                  <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+                    <span
+                      className="sharp-rise inline-block"
+                      data-in={revealed ? "true" : "false"}
+                      style={{ transitionDelay: `${120 + idx * 95}ms` }}
+                    >
+                      {item.title}
+                    </span>
+                  </span>
+                </h3>
 
-          <p className="text-center font-mono text-[10px] text-fg-faint">
-            Tap tiles to toggle nodes
-          </p>
-        </div>
+                <p
+                  className="sharp-wipe mt-3 text-[14.5px] leading-[1.6] text-fg-muted"
+                  data-in={revealed ? "true" : "false"}
+                  style={{ transitionDelay: `${220 + idx * 95}ms` }}
+                >
+                  {item.summary}
+                </p>
+              </div>
 
-        <article className="scroll-reveal surface-card surface-card-interactive flex min-h-[220px] flex-col justify-between p-7 md:col-span-6">
-          <div>
-            <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
-              <span>02 / Open Source</span>
-              <span>{BEYOND_CODE[1].status}</span>
-            </div>
-            <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-fg">
-              {BEYOND_CODE[1].title}
-            </h3>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-fg-muted">
-              {BEYOND_CODE[1].summary}
-            </p>
-          </div>
-          <p className="mt-6 border-t border-line-soft pt-4 font-mono text-[11px] text-fg-faint">
-            {BEYOND_CODE[1].detail}
-          </p>
-        </article>
-
-        <article className="scroll-reveal surface-card surface-card-interactive flex min-h-[220px] flex-col justify-between p-7 md:col-span-6">
-          <div>
-            <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
-              <span>03 / Leadership</span>
-              <span>{BEYOND_CODE[2].status}</span>
-            </div>
-            <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-fg">
-              {BEYOND_CODE[2].title}
-            </h3>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-fg-muted">
-              {BEYOND_CODE[2].summary}
-            </p>
-          </div>
-          <p className="mt-6 border-t border-line-soft pt-4 font-mono text-[11px] text-fg-faint">
-            {BEYOND_CODE[2].detail}
-          </p>
-        </article>
+              <div className="mt-7 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 border-t border-line-soft pt-4 font-mono text-[11px]">
+                <span className="font-medium text-fg">{item.detail}</span>
+                <div className="flex items-center gap-3 text-fg-faint">
+                  <span>{item.status}</span>
+                  {repoUrl && (
+                    <a
+                      href={repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 text-fg underline decoration-fg/30 underline-offset-[4px] transition-opacity hover:opacity-65"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

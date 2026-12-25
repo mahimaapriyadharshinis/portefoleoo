@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, FileDown, Hash, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileDown, Search, X } from "lucide-react";
 import {
   PROJECTS,
   SITE_PROFILE,
@@ -11,9 +11,10 @@ import {
 interface ActionItem {
   id: string;
   group: string;
+  index?: string;
   label: string;
   hint: string;
-  icon: "section" | "project" | "copy" | "resume" | "external";
+  kind: "chapter" | "project" | "copy" | "resume" | "external";
   onSelect: () => void;
 }
 
@@ -27,6 +28,10 @@ interface CommandMenuProps {
   emailCopied: boolean;
 }
 
+/**
+ * Minimal dark-ink command menu (sharp 90° corners, zero sparkle/pill clutter).
+ * Triggered via Ctrl/Cmd+K or the Search button in the left rail / footer.
+ */
 export function CommandMenu({
   isOpen,
   onClose,
@@ -55,7 +60,7 @@ export function CommandMenu({
       });
     } else {
       setOpen(false);
-      const t = window.setTimeout(() => setMounted(false), 320);
+      const t = window.setTimeout(() => setMounted(false), 300);
       return () => window.clearTimeout(t);
     }
   }, [isOpen]);
@@ -69,14 +74,15 @@ export function CommandMenu({
         { id: "campus", index: "03", label: "Campus" },
         { id: "skills", index: "04", label: "Skills" },
         { id: "experience", index: "05", label: "Experience" },
-        { id: "beyond", index: "06", label: "Beyond" },
+        { id: "beyond", index: "06", label: "Beyond Classroom" },
         { id: "contact", index: "07", label: "Contact" },
       ].map((item) => ({
         id: `nav-${item.id}`,
-        group: "Chapters",
-        label: `${item.index} ${item.label}`,
-        hint: "Dissolve →",
-        icon: "section" as const,
+        group: "Sections",
+        index: item.index,
+        label: item.label,
+        hint: "Jump",
+        kind: "chapter" as const,
         onSelect: () => {
           onClose();
           onNavigateChapter(item.id);
@@ -84,10 +90,11 @@ export function CommandMenu({
       })),
       ...PROJECTS.map((project) => ({
         id: `proj-${project.id}`,
-        group: "Case Studies",
+        group: "Projects",
+        index: project.index,
         label: `${project.title} — ${project.subtitle}`,
         hint: project.metricValue,
-        icon: "project" as const,
+        kind: "project" as const,
         onSelect: () => {
           onClose();
           onSelectProject(project);
@@ -95,10 +102,10 @@ export function CommandMenu({
       })),
       {
         id: "copy-email",
-        group: "Quick Actions",
+        group: "Actions",
         label: emailCopied ? "Email copied" : `Copy ${SITE_PROFILE.email}`,
         hint: "Email",
-        icon: "copy",
+        kind: "copy",
         onSelect: () => {
           onCopyEmail();
           onClose();
@@ -106,10 +113,10 @@ export function CommandMenu({
       },
       {
         id: "resume",
-        group: "Quick Actions",
-        label: "Download Résumé (PDF)",
+        group: "Actions",
+        label: "Download résumé",
         hint: "PDF",
-        icon: "resume",
+        kind: "resume",
         onSelect: () => {
           onClose();
           onResumeClick();
@@ -119,8 +126,8 @@ export function CommandMenu({
         id: "github",
         group: "Links",
         label: "GitHub — mahimaapriyadharshinis",
-        hint: "↗",
-        icon: "external",
+        hint: "External",
+        kind: "external",
         onSelect: () => {
           window.open(SITE_PROFILE.github, "_blank", "noopener,noreferrer");
           onClose();
@@ -130,8 +137,8 @@ export function CommandMenu({
         id: "linkedin",
         group: "Links",
         label: "LinkedIn — S. Mahimaa Priyadharshini",
-        hint: "↗",
-        icon: "external",
+        hint: "External",
+        kind: "external",
         onSelect: () => {
           window.open(SITE_PROFILE.linkedin, "_blank", "noopener,noreferrer");
           onClose();
@@ -141,8 +148,8 @@ export function CommandMenu({
         id: "leetcode",
         group: "Links",
         label: "LeetCode — monamonagasolina",
-        hint: "↗",
-        icon: "external",
+        hint: "External",
+        kind: "external",
         onSelect: () => {
           window.open(SITE_PROFILE.leetcode, "_blank", "noopener,noreferrer");
           onClose();
@@ -158,7 +165,8 @@ export function CommandMenu({
       (a) =>
         a.label.toLowerCase().includes(q) ||
         a.group.toLowerCase().includes(q) ||
-        a.hint.toLowerCase().includes(q),
+        a.hint.toLowerCase().includes(q) ||
+        (a.index ?? "").includes(q),
     );
   }, [actions, query]);
 
@@ -166,6 +174,8 @@ export function CommandMenu({
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -184,7 +194,10 @@ export function CommandMenu({
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [filtered, idx, isOpen, onClose]);
 
   if (!mounted) return null;
@@ -200,7 +213,7 @@ export function CommandMenu({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Command menu"
+      aria-label="Search menu"
       data-open={open ? "true" : "false"}
       onClick={onClose}
       className="overlay-scrim fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[12vh]"
@@ -208,76 +221,95 @@ export function CommandMenu({
       <div
         data-open={open ? "true" : "false"}
         onClick={(e) => e.stopPropagation()}
-        className="palette-sheet w-full max-w-[560px] overflow-hidden rounded-[18px] border border-line-soft bg-bg-raised shadow-[0_32px_90px_-20px_rgba(0,0,0,0.28)]"
+        className="surface-ink palette-sheet w-full max-w-[540px] overflow-hidden rounded-none border border-fg/20 bg-bg text-fg shadow-[0_32px_90px_rgba(0,0,0,0.55)]"
       >
-        <div className="flex items-center gap-3 border-b border-line-soft px-4 py-3.5">
-          <span className="font-mono text-sm text-fg-faint">&gt;</span>
+        {/* Minimal search input bar */}
+        <div className="flex items-center gap-3 border-b border-line-soft px-5 py-4">
+          <Search className="h-4 w-4 shrink-0 text-fg-faint" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to section, open case study, copy email..."
-            className="w-full bg-transparent text-sm text-fg placeholder:text-fg-faint focus:outline-none"
+            placeholder="Search sections, projects, links..."
+            className="w-full bg-transparent text-[14.5px] text-fg placeholder:text-fg-faint/70 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="kbd-cap cursor-pointer px-2 text-[10px]"
+            aria-label="Close search menu"
+            className="inline-flex cursor-pointer items-center gap-1 font-mono text-[10.5px] text-fg-faint transition-colors hover:text-fg"
           >
-            ESC
+            <span>Esc</span>
+            <X className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="max-h-[56vh] overflow-y-auto p-2">
+        {/* Clean hairline result list — zero sparkle icons, zero rounded pills */}
+        <div className="max-h-[58vh] overflow-y-auto py-3">
           {filtered.length === 0 ? (
-            <p className="py-10 text-center font-mono text-xs text-fg-faint">
-              No results for &ldquo;{query}&rdquo;
+            <p className="px-5 py-8 text-center font-mono text-[11.5px] text-fg-faint">
+              No matches for &ldquo;{query}&rdquo;
             </p>
           ) : (
-            Object.entries(grouped).map(([group, items]) => (
-              <div key={group} className="mb-1.5 last:mb-0">
-                <p className="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-faint">
+            Object.entries(grouped).map(([group, items], gi) => (
+              <div
+                key={group}
+                className={gi > 0 ? "mt-3 border-t border-line-soft pt-3" : ""}
+              >
+                <p className="px-5 pb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-faint">
                   {group}
                 </p>
                 {items.map((item) => {
                   cursor += 1;
-                  const flatIdx = cursor;
-                  const active = flatIdx === idx;
+                  const myIdx = cursor;
+                  const active = myIdx === idx;
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      onMouseEnter={() => setIdx(flatIdx)}
+                      onMouseEnter={() => setIdx(myIdx)}
                       onClick={item.onSelect}
-                      className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors duration-150 ${
+                      className={`flex w-full cursor-pointer items-center justify-between gap-4 border-l-2 px-5 py-2.5 text-left transition-colors ${
                         active
-                          ? "bg-fg text-bg"
-                          : "text-fg-muted hover:bg-bg"
+                          ? "border-fg bg-fg/[0.08] text-fg"
+                          : "border-transparent text-fg-muted hover:text-fg"
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 text-[13.5px]">
-                        {item.icon === "section" && (
-                          <Hash className="h-3.5 w-3.5 text-fg-faint" />
-                        )}
-                        {item.icon === "project" && (
-                          <Sparkles className="h-3.5 w-3.5 text-fg-faint" />
-                        )}
-                        {item.icon === "copy" &&
-                          (emailCopied ? (
-                            <Check className="h-3.5 w-3.5" />
+                      <span className="flex min-w-0 items-center gap-3.5">
+                        {item.index ? (
+                          <span
+                            className={`w-5 shrink-0 font-mono text-[10.5px] tabular-nums ${
+                              active ? "text-fg" : "text-fg-faint"
+                            }`}
+                          >
+                            {item.index}
+                          </span>
+                        ) : item.kind === "copy" ? (
+                          emailCopied ? (
+                            <Check className="h-3.5 w-3.5 shrink-0 text-fg" />
                           ) : (
-                            <Copy className="h-3.5 w-3.5 opacity-60" />
-                          ))}
-                        {item.icon === "resume" && (
-                          <FileDown className="h-3.5 w-3.5 text-fg-faint" />
+                            <Copy className="h-3.5 w-3.5 shrink-0 text-fg-faint" />
+                          )
+                        ) : item.kind === "resume" ? (
+                          <FileDown className="h-3.5 w-3.5 shrink-0 text-fg-faint" />
+                        ) : (
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-fg-faint" />
                         )}
-                        {item.icon === "external" && (
-                          <ArrowUpRight className="h-3.5 w-3.5 text-fg-faint" />
-                        )}
-                        <span className="truncate">{item.label}</span>
+                        <span className="truncate text-[14px] font-medium tracking-[-0.01em]">
+                          {item.label}
+                        </span>
                       </span>
-                      <span className="shrink-0 font-mono text-[10px] text-fg-faint">
-                        {item.hint}
+
+                      <span
+                        className={`shrink-0 font-mono text-[10.5px] tabular-nums ${
+                          active ? "text-fg" : "text-fg-faint"
+                        }`}
+                      >
+                        {item.kind === "external" ? (
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        ) : (
+                          item.hint
+                        )}
                       </span>
                     </button>
                   );
@@ -287,9 +319,10 @@ export function CommandMenu({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-line-soft bg-bg px-4 py-2 font-mono text-[10px] text-fg-faint">
-          <span>↑↓ Navigate &middot; ↵ Open &middot; Esc Close</span>
-          <span>⌘K</span>
+        {/* Quiet minimal footer hints */}
+        <div className="flex items-center justify-between border-t border-line-soft px-5 py-3 font-mono text-[10px] text-fg-faint">
+          <span>&uarr;&darr; navigate &middot; Enter open &middot; Esc close</span>
+          <span>Ctrl + K</span>
         </div>
       </div>
     </div>

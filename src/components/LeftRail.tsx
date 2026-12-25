@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Search } from "lucide-react";
 
 export interface ChapterItem {
   id: string;
@@ -12,22 +13,19 @@ interface LeftRailProps {
   chapters: ChapterItem[];
   activeId: string;
   overInk: boolean;
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
+  theme?: "light" | "dark";
+  onToggleTheme?: () => void;
   onSelect: (id: string, origin?: { x: number; y: number }) => void;
   onOpenCommand: () => void;
 }
 
 /**
- * Minimal left-edge chapter navigation with a gliding active dot
- * and quiet bottom-left Light/Dark switch.
+ * Minimal left-edge chapter navigation with a gliding active dot.
  */
 export function LeftRail({
   chapters,
   activeId,
   overInk,
-  theme,
-  onToggleTheme,
   onSelect,
   onOpenCommand,
 }: LeftRailProps) {
@@ -95,36 +93,17 @@ export function LeftRail({
           })}
         </div>
 
-        {/* Quiet unboxed command hint */}
+        {/* Quiet Search icon trigger (replaces Mac ⌘K symbol) */}
         <button
           type="button"
           onClick={onOpenCommand}
-          className="mt-5 ml-3.5 cursor-pointer font-mono text-[10.5px] tracking-[0.06em] text-fg-faint/70 transition-colors hover:text-fg"
-          aria-label="Open command menu"
+          className="mt-5 ml-3.5 inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10.5px] tracking-[0.04em] text-fg-faint/75 transition-colors hover:text-fg"
+          aria-label="Open search menu"
         >
-          ⌘K
+          <Search className="h-3.5 w-3.5" />
+          <span>Search</span>
         </button>
       </aside>
-
-      {/* Bottom-left minimal Mode toggle */}
-      <button
-        type="button"
-        data-over-ink={overInk ? "true" : "false"}
-        onClick={onToggleTheme}
-        aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-        className="rail-adaptive fixed bottom-7 left-7 z-40 hidden cursor-pointer items-center gap-2 text-[12px] text-fg-faint transition-colors duration-300 hover:text-fg lg:inline-flex"
-      >
-        <span className="relative flex h-3.5 w-6 items-center rounded-full border border-fg/25 p-[2px]">
-          <span
-            className="h-2 w-2 rounded-full bg-fg transition-transform duration-300"
-            style={{
-              transform: theme === "dark" ? "translateX(10px)" : "translateX(0px)",
-              transitionTimingFunction: "var(--ease-spring)",
-            }}
-          />
-        </span>
-        <span>{theme === "light" ? "Dark" : "Light"}</span>
-      </button>
 
       {/* Mobile bottom pill dock */}
       <nav
@@ -146,14 +125,6 @@ export function LeftRail({
             </button>
           );
         })}
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          className="shrink-0 cursor-pointer rounded-full border border-line-soft px-2.5 py-1.5 font-mono text-[10px] text-fg-muted"
-          aria-label="Toggle light or dark mode"
-        >
-          {theme === "light" ? "Dark" : "Light"}
-        </button>
       </nav>
     </>
   );
