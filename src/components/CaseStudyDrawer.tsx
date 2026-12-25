@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Github, Info, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
-import { ProjectVisual } from "./ProjectVisual";
 
 interface CaseStudyDrawerProps {
   project: ProjectItem | null;
@@ -57,77 +56,119 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
       <div
         data-open={open ? "true" : "false"}
         onClick={(e) => e.stopPropagation()}
-        className="drawer-sheet relative flex h-full w-full max-w-[640px] flex-col overflow-y-auto border-l border-line-soft bg-bg-raised text-fg shadow-[-30px_0_80px_rgba(0,0,0,0.6)]"
+        className="surface-ink drawer-sheet relative flex h-full w-full max-w-[580px] flex-col overflow-y-auto border-l border-line-soft bg-bg text-fg shadow-[-28px_0_72px_rgba(0,0,0,0.45)]"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line-soft bg-bg-raised/95 px-6 py-4 backdrop-blur-sm sm:px-8">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-faint">
-            Case {rendered.index} &middot; {rendered.date}
+        {/* Minimal sticky header — plain mono index + unboxed close */}
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line-soft bg-bg/95 px-7 py-5 backdrop-blur-sm sm:px-10">
+          <span className="font-mono text-[11px] text-fg-faint">
+            {rendered.index} &mdash; {rendered.date}
           </span>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="kbd-cap cursor-pointer px-3"
+            className="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] text-fg-faint transition-colors hover:text-fg"
           >
             <span>Close</span>
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-7 p-6 sm:p-8">
+        <div className="flex flex-1 flex-col px-7 py-9 sm:px-10 sm:py-10">
+          {/* Title, subtitle, concise lead & top-level recruiter links */}
           <div>
-            <div className="mb-3 flex flex-wrap gap-2">
-              <span className="rounded-lg border border-line-soft bg-bg px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-fg-muted">
-                {rendered.role}
-              </span>
-              {rendered.isTeam && (
-                <span className="rounded-lg border border-fg/20 bg-bg px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-fg">
-                  Team Project
-                </span>
-              )}
-            </div>
-
             <h3
               id="drawer-title"
-              className="text-3xl font-medium tracking-[-0.03em] text-fg sm:text-5xl"
+              className="font-medium tracking-[-0.042em] text-fg"
+              style={{ fontSize: "clamp(38px, 6vw, 56px)", lineHeight: 0.98 }}
             >
               {rendered.title}
             </h3>
-            <p className="mt-1 text-[16px] text-fg-muted">
+            <p className="mt-2 text-[16px] text-fg-muted">
               {rendered.subtitle}
             </p>
-            <p className="mt-4 text-[15px] leading-relaxed text-fg-muted">
+            <p className="mt-5 max-w-[52ch] text-[15px] leading-[1.65] text-fg-muted">
               {rendered.summary}
             </p>
+
+            {(rendered.repoUrl || rendered.liveUrl) && (
+              <div className="mt-6 flex flex-wrap items-center gap-6 text-[13.5px] font-medium text-fg">
+                {rendered.repoUrl && (
+                  <a
+                    href={rendered.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 underline decoration-fg/35 underline-offset-[5px] transition-opacity hover:opacity-65"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                {rendered.liveUrl && (
+                  <a
+                    href={rendered.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-fg-muted underline decoration-fg/20 underline-offset-[5px] transition-colors hover:text-fg"
+                  >
+                    <span>Live demo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
-          <div className="aspect-[16/9] w-full overflow-hidden rounded-[14px]">
-            <ProjectVisual kind={rendered.viz} />
-          </div>
-
-          <div className="flex flex-col justify-between gap-2 border-y border-line-soft py-5 sm:flex-row sm:items-end">
+          {/* Recruiter at-a-glance facts ledger — zero boxes or pill badges */}
+          <div className="mt-8 grid grid-cols-1 gap-6 border-y border-line-soft py-6 sm:grid-cols-3 sm:gap-5">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-faint">
-                Headline Metric
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-fg-faint">
+                Key result
               </p>
-              <p className="mt-1 font-mono text-xs text-fg-muted">
+              <p
+                className="mt-1.5 font-medium leading-none tracking-[-0.04em] text-fg tabular-nums"
+                style={{ fontSize: "clamp(28px, 3.6vw, 36px)" }}
+              >
+                {rendered.metricValue}
+              </p>
+              <p className="mt-1.5 font-mono text-[10.5px] leading-snug text-fg-faint">
                 {rendered.metricLabel}
               </p>
             </div>
-            <p className="text-4xl font-medium leading-none tracking-[-0.03em] text-fg tabular-nums">
-              {rendered.metricValue}
-            </p>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-fg-faint">
+                Role
+              </p>
+              <p className="mt-2 text-[14.5px] font-medium text-fg">
+                {rendered.role}
+              </p>
+              <p className="mt-1 font-mono text-[10.5px] text-fg-faint">
+                {rendered.isTeam ? "Team project" : "Individual"}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-fg-faint">
+                Stack
+              </p>
+              <p className="mt-2 text-[14px] leading-relaxed text-fg-muted">
+                {rendered.stack.join(", ")}
+              </p>
+            </div>
           </div>
 
-          <div>
-            <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-faint">
-              Highlights &amp; Outcomes
+          {/* Key outcomes first — scannable numbered hairline rows */}
+          <div className="mt-8">
+            <h4 className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
+              Key outcomes
             </h4>
             <ul className="divide-y divide-line-soft border-t border-line-soft">
               {rendered.highlights.map((pt, i) => (
-                <li key={i} className="flex gap-4 py-3 text-[14px] leading-relaxed text-fg-muted">
-                  <span className="font-mono text-[11px] text-fg-faint">
-                    0{i + 1}
+                <li
+                  key={i}
+                  className="flex gap-5 py-3.5 text-[14.5px] leading-[1.6] text-fg"
+                >
+                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-fg-faint">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <span>{pt}</span>
                 </li>
@@ -135,67 +176,14 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
             </ul>
           </div>
 
-          <div>
-            <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-faint">
-              System Notes
+          {/* Architecture note */}
+          <div className="mt-8 border-t border-line-soft pt-7">
+            <h4 className="mb-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
+              How it works
             </h4>
-            <p className="text-[14px] leading-relaxed text-fg-muted">
+            <p className="text-[14.5px] leading-[1.65] text-fg-muted">
               {rendered.architectureNote}
             </p>
-          </div>
-
-          <div>
-            <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-faint">
-              Stack
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {rendered.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-md border border-line-soft bg-bg px-3 py-1 font-mono text-xs text-fg-muted"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-auto border-t border-line-soft pt-6">
-            <div className="flex flex-wrap items-center gap-3">
-              {rendered.repoUrl ? (
-                <a
-                  href={rendered.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-fg px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-bg transition-opacity hover:opacity-85"
-                >
-                  <Github className="h-3.5 w-3.5" />
-                  <span>View Source</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              ) : (
-                <span className="inline-flex items-center gap-2 rounded-lg border border-dashed border-fg/25 bg-bg px-4 py-2.5 font-mono text-[11px] text-fg-muted">
-                  <Info className="h-3.5 w-3.5 text-fg-faint" />
-                  <span>{rendered.repoNote ?? "Repository link pending"}</span>
-                </span>
-              )}
-              {rendered.liveUrl && (
-                <a
-                  href={rendered.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-fg/25 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-fg transition-colors hover:border-fg/60"
-                >
-                  <span>Live Demo</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </div>
-            {rendered.repoUrl && rendered.repoNote && (
-              <p className="mt-3 font-mono text-[10px] text-fg-faint">
-                Note: {rendered.repoNote}
-              </p>
-            )}
           </div>
         </div>
       </div>

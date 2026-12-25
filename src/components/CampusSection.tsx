@@ -1,20 +1,52 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { CAMPUS_INFO } from "@/data/portfolio";
 
+/**
+ * Open editorial transcript ledger for 03 Campus — zero card boxes,
+ * zero pill clutter, pure dark ink surface structured by thin hairlines.
+ */
 export function CampusSection() {
+  const cgpaRef = useRef<HTMLDivElement>(null);
+  const [barOn, setBarOn] = useState(false);
+
+  useEffect(() => {
+    const el = cgpaRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setBarOn(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const cgpaRatio = Math.min(1, Number(CAMPUS_INFO.cgpa) / 10);
+
   return (
     <section
       id="campus"
       aria-labelledby="campus-title"
       className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:pl-44 lg:pr-12"
-      style={{ paddingTop: "clamp(88px, 13vh, 160px)", paddingBottom: "clamp(88px, 13vh, 160px)" }}
+      style={{
+        paddingTop: "clamp(96px, 14vh, 176px)",
+        paddingBottom: "clamp(96px, 14vh, 176px)",
+      }}
     >
-      <div className="scroll-reveal rule-draw mb-12 flex flex-wrap items-baseline justify-between gap-4 pb-8">
+      {/* Quiet editorial section header (aligned with LeftRail: 03 — Campus) */}
+      <div className="scroll-reveal mb-16 flex flex-wrap items-baseline justify-between gap-4 border-b border-line-soft pb-7">
         <div>
-          <span className="section-eyebrow">02 &mdash; Campus</span>
+          <span className="section-eyebrow">03 &mdash; Campus</span>
           <h2
             id="campus-title"
-            className="mt-3 font-medium tracking-[-0.04em] text-fg"
-            style={{ fontSize: "clamp(38px, 5.6vw, 84px)", lineHeight: 0.96 }}
+            className="mt-3 font-medium tracking-[-0.042em] text-fg"
+            style={{ fontSize: "clamp(40px, 6vw, 84px)", lineHeight: 0.96 }}
           >
             {CAMPUS_INFO.shortName} &rsquo;28
           </h2>
@@ -24,68 +56,99 @@ export function CampusSection() {
         </span>
       </div>
 
-      <div className="scroll-reveal grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="surface-card surface-card-interactive flex flex-col justify-between p-8 lg:col-span-5">
+      {/* Open 2-column transcript spread */}
+      <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,38%)_minmax(0,1fr)] lg:gap-20">
+        {/* Left: Monumental CGPA anchor + hairline progress bar */}
+        <div ref={cgpaRef} className="scroll-reveal lg:sticky lg:top-24">
           <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
             Cumulative GPA
           </p>
-          <div className="my-8 flex items-baseline">
+
+          <div className="mt-5 flex items-baseline">
             <span
-              className="font-medium leading-none tracking-[-0.05em] text-fg tabular-nums"
-              style={{ fontSize: "clamp(64px, 7.2vw, 112px)" }}
+              className="font-medium leading-[0.9] tracking-[-0.055em] text-fg tabular-nums"
+              style={{ fontSize: "clamp(72px, 9.2vw, 138px)" }}
             >
               {CAMPUS_INFO.cgpa}
             </span>
-            <span className="ml-1 font-mono text-2xl text-fg-faint">
+            <span className="ml-2 font-mono text-[22px] text-fg-faint sm:text-[26px]">
               {CAMPUS_INFO.cgpaMax}
             </span>
           </div>
-          <div>
-            <p className="text-[16px] font-medium text-fg">
+
+          {/* Crisp hairline scale indicator */}
+          <div className="relative mt-7 h-px w-full max-w-[300px] bg-line-soft">
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 h-[1.5px] origin-left bg-fg transition-transform duration-1000"
+              style={{
+                width: `${(cgpaRatio * 100).toFixed(1)}%`,
+                transform: barOn ? "scaleX(1)" : "scaleX(0)",
+                transitionTimingFunction: "var(--ease-spring)",
+              }}
+            />
+          </div>
+
+          <div className="mt-8 space-y-1.5">
+            <p className="text-[17px] font-medium tracking-[-0.015em] text-fg">
               {CAMPUS_INFO.institution}
             </p>
-            <p className="mt-1 text-[14px] text-fg-muted">
+            <p className="text-[14.5px] leading-relaxed text-fg-muted">
               {CAMPUS_INFO.degree} &middot; {CAMPUS_INFO.expected}
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:col-span-7">
-          <div className="surface-card surface-card-interactive flex flex-col justify-between p-8">
-            <p className="mb-5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
-              Relevant Coursework
+        {/* Right: Numbered coursework ledger + campus involvement */}
+        <div className="scroll-reveal">
+          <div className="mb-4 flex items-baseline justify-between">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
+              Relevant coursework
             </p>
-            <div className="flex flex-wrap gap-2.5">
-              {CAMPUS_INFO.coursework.map((course) => (
-                <span
-                  key={course}
-                  className="rounded-xl border border-line-soft bg-bg px-4 py-2.5 text-[14px] font-medium text-fg transition-colors hover:border-fg/30"
-                >
-                  {course}
-                </span>
-              ))}
-            </div>
+            <span className="font-mono text-[10.5px] tabular-nums text-fg-faint">
+              0{CAMPUS_INFO.coursework.length} subjects
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {CAMPUS_INFO.schooling.map((item) => (
-              <div
-                key={item.label}
-                className="surface-card surface-card-interactive flex flex-col justify-between p-7"
+          <ul className="group/list divide-y divide-line-soft border-y border-line-soft">
+            {CAMPUS_INFO.coursework.map((course, idx) => (
+              <li
+                key={course}
+                className="flex items-baseline gap-5 py-4 text-fg transition-all duration-300 group-hover/list:opacity-40 hover:!opacity-100 sm:gap-7 sm:py-[18px]"
               >
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
-                  {item.label}
+                <span className="w-6 shrink-0 font-mono text-[11px] tabular-nums text-fg-faint">
+                  {String(idx + 1).padStart(2, "0")}
                 </span>
-                <span className="mt-6 text-5xl font-medium leading-none tracking-[-0.03em] text-fg tabular-nums">
-                  {item.score}
+                <span className="text-[16px] font-medium tracking-[-0.015em] transition-transform duration-300 hover:translate-x-1 sm:text-[18px]">
+                  {course}
                 </span>
-                <span className="mt-2 font-mono text-[10.5px] text-fg-faint">
-                  {item.note}
-                </span>
-              </div>
+              </li>
             ))}
+          </ul>
+
+          {/* Campus involvement */}
+          <div className="mt-14 border-t border-line-soft pt-8">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-faint">
+              Campus involvement
+            </p>
+            <p className="mt-4 text-[21px] font-medium tracking-[-0.025em] text-fg sm:text-[24px]">
+              {CAMPUS_INFO.involvement.role}
+            </p>
+            <p className="mt-2 max-w-xl text-[15px] leading-[1.6] text-fg-muted">
+              {CAMPUS_INFO.involvement.detail}
+            </p>
           </div>
         </div>
+      </div>
+
+      {/* Quiet bottom schooling line */}
+      <div className="scroll-reveal mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line-soft pt-6 font-mono text-[11.5px] text-fg-faint">
+        <span>
+          {CAMPUS_INFO.schooling
+            .map((item) => `${item.label}: ${item.score}`)
+            .join(" \u00b7 ")}
+        </span>
+        <span>{CAMPUS_INFO.expected}</span>
       </div>
     </section>
   );

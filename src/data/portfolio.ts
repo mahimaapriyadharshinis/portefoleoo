@@ -104,8 +104,8 @@ export const HERO_MARQUEE_ITEMS = [
 
 export const STATS: StatItem[] = [
   {
-    value: "9.22",
-    numericTarget: 9.22,
+    value: "9.24",
+    numericTarget: 9.24,
     decimals: 2,
     suffix: "/10",
     label: "CGPA",
@@ -273,13 +273,22 @@ export const CAMPUS_INFO = {
   location: "Vellore, Tamil Nadu",
   degree: "B.Tech in Computer Science and Engineering",
   expected: "Expected 2028",
-  cgpa: "9.22",
+  cgpa: "9.24",
   cgpaMax: "/10",
   coursework: [
     "Data Structures and Algorithms",
+    "Design and Analysis of Algorithms",
     "Object-Oriented Programming",
-    "Computer Networks",
+    "Web Programming",
+    "Theory of Computation",
+    "Computer Architecture and Organization",
+    "Discrete Mathematics and Graph Theory",
+    "Probability and Statistics",
   ],
+  involvement: {
+    role: "Senior Core Member, TAMS (AI and ML Club)",
+    detail: "Mentored junior students and supported club events at the graVITas expo.",
+  },
   schooling: [
     { label: "Class XII", score: "92%", note: "Senior Secondary" },
     { label: "Class X", score: "94%", note: "Secondary" },
