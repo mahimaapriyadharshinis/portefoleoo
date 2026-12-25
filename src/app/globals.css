@@ -557,12 +557,65 @@ html[data-theme="dark"] .sheet-band {
   }
 }
 
+/* Choreographed hero typography (word-mask rise + hairline center draw) */
+@keyframes hero-word-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-rule-draw {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-meta-in {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.24em;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.14em;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-word {
+  display: inline-block;
+  animation: hero-word-rise 0.85s var(--ease-spring) both;
+}
+
+.hero-rule {
+  transform-origin: center;
+  animation: hero-rule-draw 0.9s var(--ease-spring) both;
+}
+
+.hero-meta {
+  animation: hero-meta-in 0.85s var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .marquee-track,
-  .tab-content-in {
+  .tab-content-in,
+  .hero-word,
+  .hero-rule,
+  .hero-meta {
     animation: none !important;
   }
   .scroll-reveal,
