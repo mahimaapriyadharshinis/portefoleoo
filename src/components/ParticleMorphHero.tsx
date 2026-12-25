@@ -62,7 +62,6 @@ interface HeroSceneMeta {
   lead: string;       // crisp primary words
   accent: string;     // lighter or delayed contrast phrase
   line2?: string;     // optional second monumental line
-  formula: string;
   sizeClass: string;
   tracking: string;
   accentTone: "muted" | "bright";
@@ -72,64 +71,58 @@ interface HeroSceneMeta {
 const SCENES: HeroSceneMeta[] = [
   {
     index: "01",
-    lead: "I\u2019m",
-    accent: "Mahimaa.",
-    line2: "Where curiosity meets structure.",
-    formula: "DUAL-WAVE INTERFERENCE \u00b7 sin(kr\u2081\u2212\u03c9t) + sin(kr\u2082\u2212\u03c9t)",
-    sizeClass: "text-[34px] sm:text-[50px] lg:text-[62px]",
-    tracking: "-0.038em",
+    lead: "Welcome. I\u2019m S. Mahimaa Priyadharshini,",
+    accent: "and I build what I\u2019m curious about.",
+    sizeClass: "text-[28px] sm:text-[44px] lg:text-[56px]",
+    tracking: "-0.036em",
     accentTone: "bright",
-    wordStepMs: 85,
+    wordStepMs: 80,
   },
   {
     index: "02",
-    lead: "Everything begins inside",
-    accent: "the chaos.",
-    formula: "LORENZ ATTRACTOR \u00b7 \u03c3=10 \u03c1=28 \u03b2=8/3",
+    lead: "Where others see chaos,",
+    accent: "I look for the pattern.",
     sizeClass: "text-[26px] sm:text-[38px] lg:text-[46px]",
     tracking: "-0.03em",
-    accentTone: "muted",
-    wordStepMs: 70,
-  },
-  {
-    index: "03",
-    lead: "I trace the hidden order",
-    accent: "underneath.",
-    formula: "CLIFFORD TORUS \u00b7 S\u00b9\u00d7S\u00b9 \u2282 S\u00b3 \u2192 \u211d\u00b3",
-    sizeClass: "text-[26px] sm:text-[38px] lg:text-[46px]",
-    tracking: "-0.028em",
     accentTone: "muted",
     wordStepMs: 65,
   },
   {
-    index: "04",
-    lead: "Logic breaks ambiguity",
-    accent: "to its bones.",
-    formula: "4D TESSERACT \u00b7 XW + ZW DUAL ROTATION",
+    index: "03",
+    lead: "I follow a problem around",
+    accent: "until it opens up.",
     sizeClass: "text-[26px] sm:text-[38px] lg:text-[46px]",
-    tracking: "-0.034em",
+    tracking: "-0.028em",
     accentTone: "muted",
-    wordStepMs: 55,
+    wordStepMs: 62,
+  },
+  {
+    index: "04",
+    lead: "Then I build it,",
+    accent: "edge by edge, layer by layer.",
+    sizeClass: "text-[26px] sm:text-[38px] lg:text-[46px]",
+    tracking: "-0.032em",
+    accentTone: "muted",
+    wordStepMs: 58,
   },
   {
     index: "05",
-    lead: "Then imagination bends",
-    accent: "what seemed fixed.",
-    formula: "TORUS KNOT (3,5) \u00b7 HOLLOW BRAIDED TUBE",
+    lead: "I weave logic and learning",
+    accent: "into one thread.",
     sizeClass: "text-[26px] sm:text-[38px] lg:text-[46px]",
     tracking: "-0.026em",
     accentTone: "muted",
-    wordStepMs: 78,
+    wordStepMs: 72,
   },
   {
     index: "06",
-    lead: "Until the noise settles",
-    accent: "into harmony.",
-    formula: "CHLADNI PLATE \u00b7 cos(n\u03c0x)cos(m\u03c0y) = cos(m\u03c0x)cos(n\u03c0y)",
+    lead: "When the noise settles,",
+    accent: "you\u2019ll find me.",
+    line2: "Come closer \u2193",
     sizeClass: "text-[28px] sm:text-[42px] lg:text-[50px]",
     tracking: "-0.032em",
     accentTone: "bright",
-    wordStepMs: 80,
+    wordStepMs: 72,
   },
 ];
 
@@ -319,17 +312,7 @@ export function ParticleMorphHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = useReducedMotion();
   const [sceneIdx, setSceneIdx] = useState(0);
-  const [titleReady, setTitleReady] = useState(false);
   const progressRef = useRef(0);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setTitleReady(true);
-      return;
-    }
-    const timer = window.setTimeout(() => setTitleReady(true), 680);
-    return () => window.clearTimeout(timer);
-  }, [reducedMotion]);
 
   const jumpToScene = (idx: number) => {
     const el = containerRef.current;
@@ -836,97 +819,122 @@ export function ParticleMorphHero() {
           className="pointer-events-none absolute inset-0 z-[5]"
           style={{
             background:
-              "radial-gradient(ellipse 46% 24% at 50% 50%, color-mix(in srgb, var(--bg) 72%, transparent) 0%, color-mix(in srgb, var(--bg) 32%, transparent) 55%, transparent 100%)",
+              "radial-gradient(ellipse 52% 30% at 50% 50%, color-mix(in srgb, var(--bg) 74%, transparent) 0%, color-mix(in srgb, var(--bg) 34%, transparent) 55%, transparent 100%)",
           }}
         />
 
         {/* Choreographed word-mask typography synced to each sculpture */}
-        <div
-          className="pointer-events-none relative z-10 mx-auto my-auto max-w-4xl px-6 text-center"
-          style={{
-            opacity: titleReady || sceneIdx > 0 ? 1 : 0,
-            transition: "opacity 0.6s var(--ease-out)",
-          }}
-        >
-          <h1
-            key={sceneIdx}
-            className={`${active.sizeClass} font-medium leading-[1.08] text-fg`}
-            style={{ letterSpacing: active.tracking }}
-          >
-            <span className="block">
-              {active.lead.split(" ").map((word, wi) => (
-                <span
-                  key={`l-${wi}`}
-                  className="mr-[0.24em] inline-block overflow-hidden align-bottom"
-                >
-                  <span
-                    className="hero-word"
-                    style={{ animationDelay: `${wi * active.wordStepMs}ms` }}
-                  >
-                    {word}
-                  </span>
-                </span>
-              ))}
-              {active.accent.split(" ").map((word, wi) => {
-                const delay = (active.lead.split(" ").length + wi) * active.wordStepMs + 60;
-                return (
-                  <span
-                    key={`a-${wi}`}
-                    className="mr-[0.24em] inline-block overflow-hidden align-bottom last:mr-0"
-                  >
-                    <span
-                      className={`hero-word ${
-                        active.accentTone === "muted"
-                          ? "font-normal text-fg-muted"
-                          : "font-semibold text-fg"
-                      }`}
-                      style={{ animationDelay: `${delay}ms` }}
-                    >
-                      {word}
-                    </span>
-                  </span>
-                );
-              })}
-            </span>
+        <div className="pointer-events-none relative z-10 mx-auto my-auto max-w-5xl px-6 text-center">
+          {sceneIdx === 0 ? (
+            <h1 key="scene-0" className="text-fg">
+              {/* Part 1: Soft de-blur emerge as the twin waves awaken */}
+              <span
+                className="hero-part block text-[15px] font-normal tracking-[0.06em] text-fg-muted sm:text-[18px]"
+                style={{ animationDelay: "380ms" }}
+              >
+                Welcome.
+              </span>
 
-            {active.line2 && (
-              <span className="mt-2.5 block text-[17px] font-normal tracking-[-0.015em] text-fg-muted sm:mt-3.5 sm:text-[21px]">
-                {active.line2.split(" ").map((word, wi) => (
+              {/* Part 2: Monumental word-by-word masked baseline rise as waves collide */}
+              <span
+                className="mt-3 block text-[28px] font-medium leading-[1.08] tracking-[-0.036em] sm:mt-4 sm:text-[46px] lg:text-[58px]"
+              >
+                {["I\u2019m", "S.", "Mahimaa", "Priyadharshini,"].map((word, wi) => (
                   <span
-                    key={`s2-${wi}`}
-                    className="mr-[0.24em] inline-block overflow-hidden align-bottom last:mr-0"
+                    key={`name-${wi}`}
+                    className="mr-[0.22em] inline-block overflow-hidden align-bottom last:mr-0"
                   >
                     <span
-                      className="hero-word"
-                      style={{ animationDelay: `${360 + wi * 55}ms` }}
+                      className={`hero-word ${wi >= 1 ? "font-semibold" : "font-normal text-fg-muted"}`}
+                      style={{ animationDelay: `${1150 + wi * 95}ms` }}
                     >
                       {word}
                     </span>
                   </span>
                 ))}
               </span>
-            )}
-          </h1>
 
-          {/* Symmetrically drawing hairline rule connecting headline to formula index */}
+              {/* Part 3: Quiet secondary emerge settling underneath */}
+              <span
+                className="hero-part mt-3.5 block text-[17px] font-normal tracking-[-0.015em] text-fg-muted sm:mt-5 sm:text-[22px]"
+                style={{ animationDelay: "2150ms" }}
+              >
+                and I build what I&rsquo;m curious about.
+              </span>
+            </h1>
+          ) : (
+            <h1
+              key={sceneIdx}
+              className={`${active.sizeClass} font-medium leading-[1.08] text-fg`}
+              style={{ letterSpacing: active.tracking }}
+            >
+              <span className="block">
+                {active.lead.split(" ").map((word, wi) => (
+                  <span
+                    key={`l-${wi}`}
+                    className="mr-[0.24em] inline-block overflow-hidden align-bottom"
+                  >
+                    <span
+                      className="hero-word"
+                      style={{ animationDelay: `${wi * active.wordStepMs}ms` }}
+                    >
+                      {word}
+                    </span>
+                  </span>
+                ))}
+                {active.accent.split(" ").map((word, wi) => {
+                  const delay = (active.lead.split(" ").length + wi) * active.wordStepMs + 60;
+                  return (
+                    <span
+                      key={`a-${wi}`}
+                      className="mr-[0.24em] inline-block overflow-hidden align-bottom last:mr-0"
+                    >
+                      <span
+                        className={`hero-word ${
+                          active.accentTone === "muted"
+                            ? "font-normal text-fg-muted"
+                            : "font-semibold text-fg"
+                        }`}
+                        style={{ animationDelay: `${delay}ms` }}
+                      >
+                        {word}
+                      </span>
+                    </span>
+                  );
+                })}
+              </span>
+
+              {active.line2 && (
+                <span className="mt-2.5 block text-[17px] font-normal tracking-[-0.015em] text-fg-muted sm:mt-3.5 sm:text-[21px]">
+                  {active.line2.split(" ").map((word, wi) => (
+                    <span
+                      key={`s2-${wi}`}
+                      className="mr-[0.24em] inline-block overflow-hidden align-bottom last:mr-0"
+                    >
+                      <span
+                        className="hero-word"
+                        style={{ animationDelay: `${360 + wi * 55}ms` }}
+                      >
+                        {word}
+                      </span>
+                    </span>
+                  ))}
+                </span>
+              )}
+            </h1>
+          )}
+
+          {/* Symmetrically drawing hairline rule beneath headline */}
           <div
             key={`rule-${sceneIdx}`}
-            className="hero-rule mx-auto mt-5 h-px w-16 bg-fg/30 sm:w-20"
-            style={{ animationDelay: "380ms" }}
+            className="hero-rule mx-auto mt-6 h-px w-16 bg-fg/30 sm:w-20"
+            style={{ animationDelay: sceneIdx === 0 ? "2650ms" : "380ms" }}
           />
-
-          <p
-            key={`idx-${sceneIdx}`}
-            className="hero-meta mt-3 font-mono text-[10px] uppercase text-fg-faint sm:text-[10.5px]"
-            style={{ animationDelay: "460ms" }}
-          >
-            {active.index} / 06 &middot; {active.formula}
-          </p>
         </div>
 
         {/* Bottom progress rail (clickable) + subtle interaction hint */}
         <div className="relative z-10 flex items-end justify-between gap-4 px-6 pb-20 sm:px-8 lg:pb-7 lg:pl-44">
-          <div className="flex items-center gap-2" role="tablist" aria-label="Story chapters">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Story chapters">
             {SCENES.map((sc, i) => {
               const isCurrent = i === sceneIdx;
               return (
@@ -950,13 +958,14 @@ export function ParticleMorphHero() {
                 </button>
               );
             })}
-            <span className="ml-2 font-mono text-[10.5px] tabular-nums text-fg-faint">
+            <span className="ml-2 shrink-0 whitespace-nowrap font-mono text-[10.5px] tabular-nums text-fg-faint">
               {active.index} / 06
             </span>
           </div>
 
-          <p className="max-w-[230px] text-right text-[11.5px] leading-snug text-fg-faint">
-            Scroll to morph &middot; Move cursor to tilt &amp; resonate
+          <p className="shrink-0 whitespace-nowrap text-right text-[11.5px] leading-snug text-fg-faint">
+            <span>Scroll to morph</span>
+            <span className="hidden sm:inline"> &middot; Move cursor to tilt &amp; resonate</span>
           </p>
         </div>
       </div>

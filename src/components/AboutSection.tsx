@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Camera } from "lucide-react";
 import { SITE_PROFILE, STATS } from "@/data/portfolio";
 
 export function AboutSection() {
@@ -35,20 +34,13 @@ export function AboutSection() {
         <span className="section-eyebrow">About</span>
       </div>
 
-      {/* Wide manifesto with inline rounded-pill portrait */}
+      {/* Wide editorial manifesto */}
       <h2
         className="scroll-reveal max-w-[20ch] font-medium tracking-[-0.035em] text-fg"
         style={{ fontSize: "clamp(32px, 5vw, 76px)", lineHeight: 1.07 }}
       >
-        Third-year CSE student{" "}
-        <span
-          title="Add your photo at /public/portrait.jpg"
-          className="mx-1 inline-flex h-[0.76em] w-[1.42em] items-center justify-center rounded-full border border-dashed border-fg/25 bg-bg-raised align-[-0.08em] text-fg-faint"
-        >
-          <Camera className="h-[0.34em] w-[0.34em]" />
-        </span>{" "}
-        at VIT Vellore, interned at Titan, building LLM applications and
-        full-stack products.
+        Third-year CSE student at VIT Vellore, interned at Titan, building LLM
+        applications and full-stack products.
       </h2>
 
       {/* Facts ledger */}

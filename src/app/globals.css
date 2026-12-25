@@ -593,9 +593,26 @@ html[data-theme="dark"] .sheet-band {
   }
 }
 
+@keyframes hero-part-emerge {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .hero-word {
   display: inline-block;
   animation: hero-word-rise 0.85s var(--ease-spring) both;
+}
+
+.hero-part {
+  animation: hero-part-emerge 0.95s var(--ease-out) both;
 }
 
 .hero-rule {
@@ -614,6 +631,7 @@ html[data-theme="dark"] .sheet-band {
   .marquee-track,
   .tab-content-in,
   .hero-word,
+  .hero-part,
   .hero-rule,
   .hero-meta {
     animation: none !important;
