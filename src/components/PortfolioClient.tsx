@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { HERO_MARQUEE_ITEMS, SITE_PROFILE, type ProjectItem } from "@/data/portfolio";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { DustStageCanvas, type TransitionPulse } from "./DustStageCanvas";
+import { AmbientSound } from "./AmbientSound";
 import { LeftRail, type ChapterItem } from "./LeftRail";
 import { ParticleMorphHero } from "./ParticleMorphHero";
 import { AboutSection } from "./AboutSection";
@@ -221,6 +222,9 @@ export function PortfolioClient() {
 
       {/* Subtle ambient dust layer */}
       <DustStageCanvas pulse={pulse} overInk={overInk} />
+
+      {/* Click-only Web Audio feedback (starts OFF) */}
+      <AmbientSound overInk={overInk} />
 
       <LeftRail
         chapters={SECTIONS}

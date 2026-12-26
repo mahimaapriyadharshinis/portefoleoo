@@ -763,9 +763,37 @@ html[data-theme="dark"] .sheet-band {
   transform: translate3d(0, 0, 0);
 }
 
+/* Minimal 3-bar breathing indicator for AmbientSound toggle */
+@keyframes sound-eq {
+  0%, 100% {
+    height: 3px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+.sound-bar-1 {
+  animation: sound-eq 1.1s ease-in-out infinite;
+}
+
+.sound-bar-2 {
+  animation: sound-eq 0.9s ease-in-out 0.25s infinite;
+}
+
+.sound-bar-3 {
+  animation: sound-eq 1.25s ease-in-out 0.5s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .sound-bar-1,
+  .sound-bar-2,
+  .sound-bar-3 {
+    animation: none !important;
+    height: 8px;
   }
   .skill-roll-a,
   .skill-roll-b {
