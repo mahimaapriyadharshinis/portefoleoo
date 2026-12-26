@@ -1,30 +1,20 @@
-# S. Mahimaa Priyadharshini — Portfolio
+# Portfolio
 
-Personal portfolio for **S. Mahimaa Priyadharshini**, Software Engineer (AI/ML & Full-Stack) and B.Tech Computer Science student at VIT Vellore ('28).
+Personal software engineering portfolio built with Next.js, TypeScript, Tailwind CSS, and HTML5 Canvas.
 
-- **GitHub:** https://github.com/mahimaapriyadharshinis
-- **LinkedIn:** https://linkedin.com/in/mahimaa-priyadharshini-b58b15363
-- **LeetCode:** https://leetcode.com/u/monamonagasolina
-- **Email:** mahimaapriyadharshinis@gmail.com
+## Highlights
 
-## What's inside
+- **6-step particle hero** — Dual-Wave Interference, Lorenz Attractor, 4D Clifford Torus, 4D Tesseract, `(3, 5)` Torus Knot, and Chladni Plate with staged intro typography.
+- **Alternating 2-color design** — Sharp 90° cuts between dark ink (`#1c1a17`) and warm paper (`#e4e2df`), floating left rail, and `Ctrl/Cmd+K` search menu.
+- **Interactive Work stage** — Frameless split-stage project showcase with calm live dot-matrix diagrams and a dark-ink slide-over case-study drawer.
+- **Code-typewriter interlude** — Scroll-driven particle typewriter transition into a minimal 4-row stack index with hover footnotes.
+- **Editorial sections** — Staged About manifesto, process pillars, open transcript ledger, experience monograph, compact 3-column Research / Open Source / Leadership row, downloadable `public/resume.pdf`, and working FormSubmit contact form.
 
-- **Scroll-morphing particle hero:** A dark opening section (`#1c1a17`) with a rotating 3D hollow particle sphere that morphs across four scroll scenes (hollow sphere → atom cloud → isometric blocks → perspective wave).
-- **Alternating 2-color polarity:** Sections alternate between matte charcoal ink (`#1c1a17`) and warm paper (`#e4e2df`) with overlapping rounded section bands, a top scroll-progress hairline, and a bottom-left **Mode** toggle for full Dark Mode.
-- **Floating left-rail navigation:** Tracks the active section with a sliding dot indicator and adapts ink contrast automatically over light and dark bands, paired with a **`Ctrl/Cmd+K`** command menu.
-- **Selected Work:** Ruled project index rows for **RepoMind**, **HaLeeCo** (with live demo link), **Parse Bench**, and **CARESync**, featuring cursor-following schematic previews on desktop, inline previews on mobile, and a slide-over case-study drawer with highlights, system notes, stack, and verified GitHub/live links.
-- **Campus, Skills, Experience & Beyond:** VIT Vellore education and coursework, filterable large-tile skills cloud, Titan internship accordions (with verified repo links for AI Scent Advisor, GPT-Style Language Model, and Saree Chatbot), robotic apple-picking research card, interactive Signal Matrix tile grid, GSSoC 2026, and TAMS leadership.
-- **In-app printable Résumé:** Opens a clean single-page printable résumé view (no phone number included). Dropping a PDF at `public/resume.pdf` automatically switches the button to a direct PDF download.
+## Stack
 
-## Tech Stack
+Next.js 15 (App Router) &middot; React 19 &middot; TypeScript &middot; Tailwind CSS v4 &middot; HTML5 Canvas &middot; Lucide Icons
 
-- Next.js 15 (App Router) & React 19
-- TypeScript
-- Tailwind CSS v4
-- HTML5 Canvas (particle sphere and subtle transition dust)
-- Lucide Icons
-
-## Local Development
+## Run locally
 
 ```bash
 npm install
@@ -33,11 +23,10 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Deployment & Optional Assets
+## Deployment
 
-- Deploy directly on **Vercel** from the `main` branch (`npm run build`).
-- To serve a downloadable PDF résumé directly, place a copy (without your phone number) at **`public/resume.pdf`**.
+Deploy directly on **Vercel** from `main` (`npm run build`). After deploying, submit one test message through the Contact form and confirm the activation email from FormSubmit.
 
-## Design Credits
+## Credits
 
-Layout pacing and editorial band transitions are inspired by [anshveersingh.in](https://anshveersingh.in/), and the 2-color paper/ink polarity, floating left rail, and particle aesthetics are inspired by [ennisz.com](https://ennisz.com/). All code, copy, and project details in this repository are authored for S. Mahimaa Priyadharshini.
+Editorial pacing inspired by [anshveersingh.in](https://anshveersingh.in/); monochrome polarity, floating rail, and particle craft inspired by [ennisz.com](https://ennisz.com/).
