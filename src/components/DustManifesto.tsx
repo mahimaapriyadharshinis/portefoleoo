@@ -114,7 +114,7 @@ export function DustManifesto() {
         {PUNCH_WORDS.map((word, wi) => (
           <span
             key={`p-${wi}`}
-            className="mr-[0.23em] inline-block overflow-hidden align-bottom last:mr-0"
+            className="mr-[0.23em] inline-block overflow-hidden pb-[0.12em] align-bottom last:mr-0"
           >
             <span
               className="sharp-rise inline-block"

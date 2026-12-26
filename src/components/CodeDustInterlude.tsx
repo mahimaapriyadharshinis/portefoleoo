@@ -69,20 +69,24 @@ export function CodeDustInterlude() {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Compute clean code layout centered in viewport with desktop left-rail clearance
+      // Compute clean code layout (fits all 34 chars on narrow phones without altering desktop)
       const padLeft = w >= 1024 ? Math.max(150, w * 0.14) : w * 0.08;
       const availW = Math.max(240, w - padLeft - w * 0.08);
-      const fontSize = Math.round(
-        Math.max(16, Math.min(44, availW / 19.5, h * 0.068)),
-      );
+      const fontSize =
+        w < 640
+          ? Math.round(Math.max(11, Math.min(20, (w - 32) / 21.8)))
+          : Math.round(Math.max(16, Math.min(44, availW / 19.5, h * 0.068)));
       const lineH = Math.round(fontSize * 1.48);
       const totalH = CODE_LINES.length * lineH;
       const startY = Math.round((h - totalH) * 0.5);
-      const startX = Math.round(
-        w >= 1024
-          ? Math.max(padLeft, (w - fontSize * 19.2) * 0.52)
-          : (w - Math.min(availW, fontSize * 19.2)) * 0.5,
-      );
+      const startX =
+        w < 640
+          ? Math.max(16, Math.round((w - fontSize * 20.6) * 0.5))
+          : Math.round(
+              w >= 1024
+                ? Math.max(padLeft, (w - fontSize * 19.2) * 0.52)
+                : (w - Math.min(availW, fontSize * 19.2)) * 0.5,
+            );
 
       // Offscreen raster canvas sampled line-by-line so typing order is exact
       const off = document.createElement("canvas");

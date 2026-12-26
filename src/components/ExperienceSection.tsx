@@ -132,7 +132,7 @@ export function ExperienceSection() {
                 }`}
                 data-in={revealed ? "true" : "false"}
               >
-                <div className="flex items-start justify-between gap-6">
+                <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                   <div className="flex items-baseline gap-4 sm:gap-5">
                     <span
                       className={`shrink-0 font-light leading-none tracking-[-0.05em] tabular-nums transition-colors duration-300 ${
@@ -168,7 +168,7 @@ export function ExperienceSection() {
                     </div>
                   </div>
 
-                  <span className="shrink-0 pt-1.5 font-mono text-[11px] tabular-nums text-fg-faint sm:text-[11.5px]">
+                  <span className="shrink-0 pl-[calc(26px+1rem)] font-mono text-[11px] tabular-nums text-fg-faint sm:pl-0 sm:pt-1.5 sm:text-[11.5px]">
                     {item.metric}
                   </span>
                 </div>

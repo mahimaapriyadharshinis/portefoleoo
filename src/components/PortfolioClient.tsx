@@ -232,7 +232,7 @@ export function PortfolioClient() {
         onOpenCommand={() => setCommandOpen(true)}
       />
 
-      <main className="relative z-10 pb-16 lg:pb-0">
+      <main className="relative z-10 pb-20 lg:pb-0">
         {/* 00 — DARK INK: Rotating hollow 3D sphere -> atoms -> matrix -> loss wave */}
         <div className="surface-ink sheet-band-first">
           <ParticleMorphHero />

@@ -108,7 +108,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
 
             {/* Single quiet typographic ledger underneath the drawing */}
             <div className="mt-5 border-t border-line-soft pt-5">
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 sm:flex-nowrap">
                 <p
                   key={`metric-${activeProject.id}`}
                   className="tab-content-in font-medium tracking-[-0.04em] text-fg tabular-nums"

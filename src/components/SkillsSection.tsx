@@ -144,7 +144,7 @@ export function SkillsSection() {
 
               {/* Right: Bold Onest tools with baseline reveal & vertical slot-roll hover */}
               <div>
-                <div className="flex flex-wrap items-baseline gap-x-7 gap-y-3 sm:gap-x-9">
+                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2.5 sm:gap-x-9 sm:gap-y-3">
                   {cat.items.map((skill, sIdx) => {
                     const isHovered =
                       hoveredSkill?.cat === cat.id &&

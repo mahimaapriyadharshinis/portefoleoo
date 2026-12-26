@@ -125,6 +125,14 @@ export function LeftRail({
             </button>
           );
         })}
+        <button
+          type="button"
+          onClick={onOpenCommand}
+          className="shrink-0 cursor-pointer rounded-full border border-line-soft p-1.5 text-fg-muted"
+          aria-label="Open search menu"
+        >
+          <Search className="h-3.5 w-3.5" />
+        </button>
       </nav>
     </>
   );
